@@ -1,8 +1,9 @@
 """Update the BINGO data files in a checkout of the `bingo-data` branch.
 
-    python scripts/bingo/update_bingo.py --data-dir <bingo-data checkout> [--backfill-days N]
+    python scripts/bingo/update_bingo.py --data-dir <bingo-data checkout> [--backfill-days N | --day YYYY-MM-DD]
 
-Fetches today's and yesterday's draws (plus N more days when backfilling),
+Fetches today's and yesterday's draws (plus N more days when backfilling, or just
+the one given --day),
 keeps only draws that are not stored yet, and rewrites the JSON files only when
 there is at least one new draw. With nothing new, no file is touched.
 
@@ -74,13 +75,17 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--data-dir", required=True, type=Path, help="root of the bingo-data checkout")
     parser.add_argument("--backfill-days", type=int, default=0, help="also fetch this many days before yesterday")
+    parser.add_argument("--day", type=date.fromisoformat, help="fetch only this day (YYYY-MM-DD); overrides --backfill-days")
     args = parser.parse_args()
 
     bingo_dir = args.data_dir / "data" / "bingo"
     history_dir = bingo_dir / "history"
 
     today = today_taipei()
-    days = [today - timedelta(days=offset) for offset in range(0, 2 + max(args.backfill_days, 0))]
+    if args.day is not None:
+        days = [args.day]
+    else:
+        days = [today - timedelta(days=offset) for offset in range(0, 2 + max(args.backfill_days, 0))]
 
     # Fetch everything first: any failure raises here, before a single file is written.
     updated_shards: dict[date, list[dict]] = {}

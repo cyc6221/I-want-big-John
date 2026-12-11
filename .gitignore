@@ -12,3 +12,8 @@ docs/.jekyll-metadata
 
 # Local task list
 todo
+
+# Local BINGO sync (scripts/bingo/sync_local.py)
+.bingo-data/
+.bingo-data.lock
+.bingo-sync.log*
