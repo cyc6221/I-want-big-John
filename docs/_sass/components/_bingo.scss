@@ -10,6 +10,7 @@
 }
 
 .bingo .card{ margin: 0; }
+.bingo > h2{ margin: 0; }
 
 .bingo-meta{
   margin: 0;
@@ -37,56 +38,25 @@
   gap: .6rem .9rem;
 }
 
-.bingo-note{
-  margin: .75rem 0 0;
-  color: var(--text-muted);
-  font-size: .85rem;
-}
-
 .bingo-error{
   margin: 0;
   color: var(--accent-strong);
   font-size: .92rem;
 }
 
-/* ===== Latest draw ===== */
-.bingo-latest-info{
+/* ===== Latest draw (extends .latest-draw-card from _home.scss) ===== */
+.bingo-latest-foot{
   display: flex;
   flex-wrap: wrap;
-  gap: .4rem 1rem;
-  align-items: baseline;
-  margin-bottom: .9rem;
-}
-
-.bingo-latest-no{
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
-
-.bingo-latest-time{
-  color: var(--text-muted);
-  font-size: .9rem;
-}
-
-.bingo-balls{
-  display: flex;
-  flex-wrap: wrap;
-  gap: .4rem;
-}
-
-.bingo-balls .ball{
-  width: 38px;
-  height: 38px;
-  font-size: .95rem;
+  gap: .6rem 1rem;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .bingo-tags{
   display: flex;
   flex-wrap: wrap;
   gap: .5rem;
-  margin-top: .9rem;
 }
 
 .bingo-tag{
@@ -239,9 +209,29 @@
 }
 
 @media (max-width: 520px){
-  .bingo-balls .ball{ width: 32px; height: 32px; font-size: .85rem; }
   .bingo-cell{ min-height: 2.7rem; }
   .bingo-cell b{ font-size: .88rem; }
   .bingo-cell span{ font-size: .62rem; }
   .bingo-heat{ gap: 3px; }
 }
+
+/* ===== Notes (always at the bottom of the page) ===== */
+.bingo-notes{
+  margin-top: .5rem;
+  color: var(--text-muted);
+  font-size: .88rem;
+}
+
+.bingo-notes h2{
+  margin: 0 0 .4rem;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.bingo-notes ul{
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.bingo-notes li + li{ margin-top: .25rem; }
+.bingo-notes li:empty{ display: none; }

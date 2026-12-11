@@ -6,18 +6,26 @@ section: overview (latest draw) | recent (recent draws table) | numbers (1-80 he
 {%- endcomment -%}
 {%- assign section = include.section | default: "overview" -%}
 <div class="bingo" id="bingo-root">
-  <p class="bingo-meta" id="bingo-meta">資料載入中…</p>
-
   {%- if section == "overview" -%}
-  <section class="card" aria-labelledby="bingo-latest-title">
-    <div class="bingo-head">
-      <h2 id="bingo-latest-title">最新一期</h2>
-      <div class="bingo-controls" id="bingo-order-ctl">
+  <h2>最新一期開獎結果</h2>
+  <section class="latest-draw-card latest-draw-card--bingo">
+    <div class="latest-draw-card__top">
+      <div>
+        <p class="latest-draw-card__eyebrow">BINGO BINGO</p>
+        <h3 id="bingo-latest-no">載入中…</h3>
+      </div>
+      <span class="latest-draw-card__date" id="bingo-latest-date"></span>
+    </div>
+    <div class="latest-draw-card__body">
+      <div class="ball-row latest-draw-card__balls" id="bingo-latest-balls" aria-label="開獎號碼"></div>
+    </div>
+    <div class="bingo-latest-foot">
+      <div class="bingo-tags" id="bingo-latest-tags"></div>
+      <div class="lotto-stats-controls" id="bingo-order-ctl">
         <button class="lotto-stats-pill is-active" data-order="sorted" type="button">依號碼排序</button>
         <button class="lotto-stats-pill" data-order="drawn" type="button">依開出順序</button>
       </div>
     </div>
-    <div id="bingo-latest"><p class="bingo-meta">載入中…</p></div>
   </section>
   {%- endif -%}
 
@@ -39,7 +47,6 @@ section: overview (latest draw) | recent (recent draws table) | numbers (1-80 he
       </div>
     </div>
     <div id="bingo-heat-wrap"><p class="bingo-meta">載入中…</p></div>
-    <p class="bingo-note" id="bingo-heat-note"></p>
   </section>
   {%- endif -%}
 
@@ -56,7 +63,6 @@ section: overview (latest draw) | recent (recent draws table) | numbers (1-80 he
     </div>
     <p class="bingo-meta" id="bingo-dist-size"></p>
     <div class="bingo-dist" id="bingo-dist"><p class="bingo-meta">載入中…</p></div>
-    <p class="bingo-note">大：20 個號碼中至少 13 個落在 41–80；小：至少 13 個落在 1–40；單／雙：至少 13 個為奇數／偶數；都沒達到 13 個則為「和」。</p>
   </section>
   {%- endif -%}
 
@@ -77,7 +83,23 @@ section: overview (latest draw) | recent (recent draws table) | numbers (1-80 he
   </section>
   {%- endif -%}
 
-  <p class="bingo-note" id="bingo-disclaimer"></p>
+  <section class="bingo-notes" aria-labelledby="bingo-notes-title">
+    <h2 id="bingo-notes-title">備註</h2>
+    <ul>
+      <li>資料來源：<a href="https://www.taiwanlottery.com/lotto/info/bingo_bingo">台灣彩券 BINGO BINGO</a> 官方開獎結果，玩法說明見官網。</li>
+      <li id="bingo-meta">資料載入中…</li>
+      {%- if section == "overview" or section == "recent" %}
+      <li>官方資料不含開獎時間，表中的時間依開獎規則推算（每天 07:05 起每 5 分鐘一期，共 203 期）。</li>
+      {%- endif %}
+      {%- if section == "numbers" %}
+      <li id="bingo-heat-note"></li>
+      {%- endif %}
+      {%- if section == "distribution" %}
+      <li>大：20 個號碼中至少 13 個落在 41–80；小：至少 13 個落在 1–40；單／雙：至少 13 個為奇數／偶數；都沒達到 13 個則為「和」。</li>
+      {%- endif %}
+      <li id="bingo-disclaimer"></li>
+    </ul>
+  </section>
 </div>
 
 <script>
@@ -114,18 +136,16 @@ section: overview (latest draw) | recent (recent draws table) | numbers (1-80 he
   let ballOrder = "sorted";
 
   function renderLatest() {
-    if (!latest || !$("latest")) return;
+    if (!latest || !$("latest-no")) return;
     const nums = ballOrder === "drawn" ? latest.draw_order : latest.numbers;
-    const balls = nums.map((n) => `<span class="ball${n === latest.super_number ? " ball--red" : ""}">${esc(n)}</span>`).join("");
-    const derived = latest.draw_time_derived ? "（時間依開獎規則推算）" : "";
-    $("latest").innerHTML =
-      `<div class="bingo-latest-info"><span class="bingo-latest-no">第 ${esc(latest.draw_no)} 期</span>` +
-      `<span class="bingo-latest-time">${esc(timeLong(latest.draw_time))}${derived}</span></div>` +
-      `<div class="bingo-balls" aria-label="開獎號碼">${balls}</div>` +
-      `<div class="bingo-tags">` +
+    const t = parseTime(latest.draw_time);
+    $("latest-no").textContent = `第 ${latest.draw_no} 期`;
+    $("latest-date").textContent = t ? `${t.y}/${t.mo}/${t.d} ${t.h}:${t.mi}` : "";
+    $("latest-balls").innerHTML = nums.map((n) => `<span class="ball${n === latest.super_number ? " ball--red" : ""}">${String(n).padStart(2, "0")}</span>`).join("");
+    $("latest-tags").innerHTML =
       `<span class="bingo-tag">超級獎號 <b>${esc(latest.super_number)}</b></span>` +
       `<span class="bingo-tag">大小 <b>${esc(latest.big_small)}</b></span>` +
-      `<span class="bingo-tag">單雙 <b>${esc(latest.odd_even)}</b></span></div>`;
+      `<span class="bingo-tag">單雙 <b>${esc(latest.odd_even)}</b></span>`;
   }
 
   /* ---------- Heatmap ---------- */
@@ -277,7 +297,7 @@ section: overview (latest draw) | recent (recent draws table) | numbers (1-80 he
   // history.json is the big file (about 300 KB): only fetch it on pages that use it.
   const needHistory = Boolean($("recent") || $("dist"));
   Promise.allSettled([load("latest.json"), load("stats.json"), needHistory ? load("history.json") : Promise.resolve(null)]).then(([l, s, h]) => {
-    if (l.status === "fulfilled") { latest = l.value; renderLatest(); } else { showError("latest", l.reason); }
+    if (l.status === "fulfilled") { latest = l.value; renderLatest(); } else { showError("latest-no", l.reason); }
     if (s.status === "fulfilled") {
       stats = s.value;
       document.querySelectorAll('.bingo [data-window="total"]').forEach((b) => { b.textContent = `全部（${fmtInt(stats.total_draws)} 期）`; });
