@@ -142,7 +142,7 @@ description: 總計花費 29900 元，中獎 21400 元。
 | 121 | 2026/11/21 | <a class="btn btn--gold" href="{{ '/all-instants/5173/' | relative_url }}">金鑽派對</a> | 200 | 200 |
 | 122 | 2026/11/21 | <a class="btn btn--gold" href="{{ '/all-instants/5157/' | relative_url }}">刮刮金樂透</a> | 200 | 0 |
 | 123 | 2026/11/21 | <a class="btn btn--gold" href="{{ '/all-instants/5157/' | relative_url }}">刮刮金樂透</a> | 200 | 200 |
-| 124 | 2026/12/04 | <a class="btn btn--gold" href="{{ '/all-instants/5174/' | relative_url }}">#5174</a> | 200 | 0 |
-| 125 | 2026/12/04 | <a class="btn btn--gold" href="{{ '/all-instants/5174/' | relative_url }}">#5174</a> | 200 | 0 |
+| 124 | 2026/12/04 | <a class="btn btn--gold" href="{{ '/all-instants/5174/' | relative_url }}">財氣旺旺旺</a> | 200 | 0 |
+| 125 | 2026/12/04 | <a class="btn btn--gold" href="{{ '/all-instants/5174/' | relative_url }}">財氣旺旺旺</a> | 200 | 0 |
 | 126 | 2026/12/05 | <a class="btn btn--gold" href="{{ '/all-instants/5153/' | relative_url }}">財運高升</a> | 200 | 0 |
 | 127 | 2026/12/05 | <a class="btn btn--gold" href="{{ '/all-instants/5153/' | relative_url }}">財運高升</a> | 200 | 0 |
