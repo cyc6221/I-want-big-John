@@ -1,11 +1,14 @@
 {%- comment -%}
 BINGO BINGO dashboard. Reads the JSON files that scripts/bingo/sync_local.py pushes to the
 `bingo-data` branch, straight from raw.githubusercontent.com (CORS-enabled), so the page needs no
-rebuild when data changes. Usage: {% include bingo/dashboard.html %}
+rebuild when data changes. Usage: {% include bingo/dashboard.html section="overview" %}
+section: overview (latest draw + recent draws) | numbers (1-80 heatmap) | distribution (big/small, odd/even)
 {%- endcomment -%}
+{%- assign section = include.section | default: "overview" -%}
 <div class="bingo" id="bingo-root">
   <p class="bingo-meta" id="bingo-meta">資料載入中…</p>
 
+  {%- if section == "overview" -%}
   <section class="card" aria-labelledby="bingo-latest-title">
     <div class="bingo-head">
       <h2 id="bingo-latest-title">最新一期</h2>
@@ -16,7 +19,9 @@ rebuild when data changes. Usage: {% include bingo/dashboard.html %}
     </div>
     <div id="bingo-latest"><p class="bingo-meta">載入中…</p></div>
   </section>
+  {%- endif -%}
 
+  {%- if section == "numbers" -%}
   <section class="card" aria-labelledby="bingo-heat-title">
     <div class="bingo-head">
       <h2 id="bingo-heat-title">號碼 1–80 統計</h2>
@@ -36,7 +41,9 @@ rebuild when data changes. Usage: {% include bingo/dashboard.html %}
     <div id="bingo-heat-wrap"><p class="bingo-meta">載入中…</p></div>
     <p class="bingo-note" id="bingo-heat-note"></p>
   </section>
+  {%- endif -%}
 
+  {%- if section == "distribution" -%}
   <section class="card" aria-labelledby="bingo-dist-title">
     <div class="bingo-head">
       <h2 id="bingo-dist-title">大小與單雙</h2>
@@ -51,7 +58,9 @@ rebuild when data changes. Usage: {% include bingo/dashboard.html %}
     <div class="bingo-dist" id="bingo-dist"><p class="bingo-meta">載入中…</p></div>
     <p class="bingo-note">大：20 個號碼中至少 13 個落在 41–80；小：至少 13 個落在 1–40；單／雙：至少 13 個為奇數／偶數；都沒達到 13 個則為「和」。</p>
   </section>
+  {%- endif -%}
 
+  {%- if section == "overview" -%}
   <section class="card" aria-labelledby="bingo-recent-title">
     <div class="bingo-head">
       <h2 id="bingo-recent-title">近期開獎</h2>
@@ -66,6 +75,7 @@ rebuild when data changes. Usage: {% include bingo/dashboard.html %}
     </div>
     <div class="bingo-more"><button class="lotto-stats-pill" id="bingo-more" type="button" hidden>顯示更多</button></div>
   </section>
+  {%- endif -%}
 
   <p class="bingo-note" id="bingo-disclaimer"></p>
 </div>
@@ -94,6 +104,7 @@ rebuild when data changes. Usage: {% include bingo/dashboard.html %}
   const timeShort = (iso) => { const t = parseTime(iso); return t ? `${t.mo}/${t.d} ${t.h}:${t.mi}` : "—"; };
 
   function showError(id, err) {
+    if (!$(id)) return;
     $(id).innerHTML = '<p class="bingo-error">資料載入失敗，請稍後再試。</p>';
     console.error(err);
   }
@@ -103,7 +114,7 @@ rebuild when data changes. Usage: {% include bingo/dashboard.html %}
   let ballOrder = "sorted";
 
   function renderLatest() {
-    if (!latest) return;
+    if (!latest || !$("latest")) return;
     const nums = ballOrder === "drawn" ? latest.draw_order : latest.numbers;
     const balls = nums.map((n) => `<span class="ball${n === latest.super_number ? " ball--red" : ""}">${esc(n)}</span>`).join("");
     const derived = latest.draw_time_derived ? "（時間依開獎規則推算）" : "";
@@ -151,7 +162,7 @@ rebuild when data changes. Usage: {% include bingo/dashboard.html %}
   }
 
   function renderHeat() {
-    if (!stats) return;
+    if (!stats || !$("heat-wrap")) return;
     const values = [];
     for (let n = 1; n <= 80; n++) {
       const s = stats.numbers[String(n)];
@@ -219,7 +230,7 @@ rebuild when data changes. Usage: {% include bingo/dashboard.html %}
   }
 
   function renderDist() {
-    if (!stats) return;
+    if (!stats || !$("dist")) return;
     document.querySelectorAll("#bingo-dist-ctl .lotto-stats-pill").forEach((b) => {
       b.disabled = b.dataset.window !== "total" && history.length === 0;
     });
@@ -239,6 +250,7 @@ rebuild when data changes. Usage: {% include bingo/dashboard.html %}
   }
 
   function renderRecent(more) {
+    if (!$("recent")) return;
     shown = Math.min(history.length, more ? shown + PAGE_STEP : PAGE_STEP);
     $("recent").innerHTML = history.slice(0, shown).map(drawRow).join("");
     $("more").hidden = shown >= history.length;
@@ -247,6 +259,7 @@ rebuild when data changes. Usage: {% include bingo/dashboard.html %}
   /* ---------- Wire up ---------- */
   function bindPills(ctlId, attr, onPick) {
     const ctl = $(ctlId);
+    if (!ctl) return;
     ctl.addEventListener("click", (event) => {
       const btn = event.target.closest("button[data-" + attr + "]");
       if (!btn || btn.disabled) return;
@@ -259,9 +272,11 @@ rebuild when data changes. Usage: {% include bingo/dashboard.html %}
   bindPills("metric-ctl", "metric", (v) => { metric = v; renderHeat(); });
   bindPills("window-ctl", "window", (v) => { windowKey = v; renderHeat(); });
   bindPills("dist-ctl", "window", (v) => { distWindow = v; renderDist(); });
-  $("more").addEventListener("click", () => renderRecent(true));
+  if ($("more")) $("more").addEventListener("click", () => renderRecent(true));
 
-  Promise.allSettled([load("latest.json"), load("stats.json"), load("history.json")]).then(([l, s, h]) => {
+  // history.json is the big file (about 300 KB): only fetch it on pages that use it.
+  const needHistory = Boolean($("recent") || $("dist"));
+  Promise.allSettled([load("latest.json"), load("stats.json"), needHistory ? load("history.json") : Promise.resolve(null)]).then(([l, s, h]) => {
     if (l.status === "fulfilled") { latest = l.value; renderLatest(); } else { showError("latest", l.reason); }
     if (s.status === "fulfilled") {
       stats = s.value;
@@ -273,7 +288,12 @@ rebuild when data changes. Usage: {% include bingo/dashboard.html %}
       showError("heat-wrap", s.reason);
       showError("dist", s.reason);
     }
-    if (h.status === "fulfilled") { history = h.value.draws; renderRecent(false); renderDist(); } else { console.error(h.reason); $("recent").innerHTML = '<tr><td colspan="6">資料載入失敗，請稍後再試。</td></tr>'; }
+    if (h.status === "fulfilled") {
+      if (h.value) { history = h.value.draws; renderRecent(false); renderDist(); }
+    } else {
+      console.error(h.reason);
+      if ($("recent")) $("recent").innerHTML = '<tr><td colspan="6">資料載入失敗，請稍後再試。</td></tr>';
+    }
 
     if (stats) {
       $("meta").textContent = `資料截至第 ${stats.as_of_draw_no} 期，統計共 ${fmtInt(stats.total_draws)} 期（更新於 ${timeLong(stats.generated_at)}）。資料由作者定期同步，可能落後一天左右。`;
