@@ -1,8 +1,11 @@
 name: Update BINGO
 
 on:
-  schedule:
-    - cron: "*/5 * * * *"
+  # Scheduled runs are disabled: the Taiwan Lottery API returns 403 to GitHub
+  # runner IPs (since 2026-12-02). The crawl runs locally instead, see
+  # scripts/bingo/sync_local.py. Re-enable if the API stops blocking Actions.
+  # schedule:
+  #   - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       backfill_days:
