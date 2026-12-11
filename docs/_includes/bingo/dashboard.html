@@ -265,6 +265,7 @@ rebuild when data changes. Usage: {% include bingo/dashboard.html %}
     if (l.status === "fulfilled") { latest = l.value; renderLatest(); } else { showError("latest", l.reason); }
     if (s.status === "fulfilled") {
       stats = s.value;
+      document.querySelectorAll('.bingo [data-window="total"]').forEach((b) => { b.textContent = `全部（${fmtInt(stats.total_draws)} 期）`; });
       renderHeat();
       renderDist();
       $("disclaimer").textContent = stats.disclaimer || "";
