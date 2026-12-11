@@ -298,3 +298,29 @@ games:
     expected_value: "124.0095"
     expected_loss: "75.9905"
     roi: 62.00%
+  - id: 5174
+    name: 財氣旺旺旺
+    launch: 2026/12/01
+    end: 2027/06/01
+    price: 200
+    jackpot: 2M
+    jackpot_count: 5
+    win_rate: 18.9865%
+    break_even_rate: 13.0183%
+    no_loss_rate: 32.0047%
+    expected_value: "123.9585"
+    expected_loss: "76.0415"
+    roi: 61.98%
+  - id: 5175
+    name: 錢包滿滿
+    launch: 2026/12/01
+    end: 2027/06/01
+    price: 100
+    jackpot: 300K
+    jackpot_count: 5
+    win_rate: 14.8129%
+    break_even_rate: 16.1915%
+    no_loss_rate: 31.0043%
+    expected_value: "59.9855"
+    expected_loss: "40.0145"
+    roi: 59.99%

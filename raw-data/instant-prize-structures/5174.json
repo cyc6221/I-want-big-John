@@ -1,0 +1,77 @@
+{
+  "issue": 5174,
+  "name": "財氣旺旺旺",
+  "price": 200,
+  "tickets_per_book": 100,
+  "total_tickets": 6120000,
+  "dates": {
+    "launch": {
+      "iso": "2026-12-01",
+      "roc": "115年12月1日",
+      "weekday": "星期二"
+    },
+    "off_sale": {
+      "iso": "2027-06-01",
+      "roc": "116年6月1日",
+      "weekday": "星期二"
+    },
+    "claim_deadline": {
+      "iso": "2027-09-01",
+      "roc": "116年9月1日",
+      "weekday": "星期三"
+    }
+  },
+  "announced_win_rate_percent": "32.00",
+  "prize_tiers": [
+    {
+      "prize": 2000000,
+      "count": 5
+    },
+    {
+      "prize": 30000,
+      "count": 116
+    },
+    {
+      "prize": 10000,
+      "count": 365
+    },
+    {
+      "prize": 5000,
+      "count": 2206
+    },
+    {
+      "prize": 3000,
+      "count": 12169
+    },
+    {
+      "prize": 2000,
+      "count": 7332
+    },
+    {
+      "prize": 1500,
+      "count": 29433
+    },
+    {
+      "prize": 1000,
+      "count": 150664
+    },
+    {
+      "prize": 500,
+      "count": 186165
+    },
+    {
+      "prize": 300,
+      "count": 773518
+    },
+    {
+      "prize": 200,
+      "count": 796717
+    }
+  ],
+  "source": {
+    "news_id": "69823c3d80fc46d2b5fdbbef9fbc2809",
+    "official_url": "https://www.taiwanlottery.com/news/news/69823c3d80fc46d2b5fdbbef9fbc2809",
+    "scratch_id": "2c5774af744b4564ab4fb9c820dc8845",
+    "fetched_at": "2026-12-11T21:05:29+08:00"
+  }
+}

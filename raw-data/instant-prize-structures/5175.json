@@ -1,0 +1,73 @@
+{
+  "issue": 5175,
+  "name": "錢包滿滿",
+  "price": 100,
+  "tickets_per_book": 100,
+  "total_tickets": 6120000,
+  "dates": {
+    "launch": {
+      "iso": "2026-12-01",
+      "roc": "115年12月1日",
+      "weekday": "星期二"
+    },
+    "off_sale": {
+      "iso": "2027-06-01",
+      "roc": "116年6月1日",
+      "weekday": "星期二"
+    },
+    "claim_deadline": {
+      "iso": "2027-09-01",
+      "roc": "116年9月1日",
+      "weekday": "星期三"
+    }
+  },
+  "announced_win_rate_percent": "31.00",
+  "prize_tiers": [
+    {
+      "prize": 300000,
+      "count": 5
+    },
+    {
+      "prize": 50000,
+      "count": 20
+    },
+    {
+      "prize": 5000,
+      "count": 481
+    },
+    {
+      "prize": 3000,
+      "count": 861
+    },
+    {
+      "prize": 2000,
+      "count": 1947
+    },
+    {
+      "prize": 1000,
+      "count": 2961
+    },
+    {
+      "prize": 800,
+      "count": 6100
+    },
+    {
+      "prize": 500,
+      "count": 233207
+    },
+    {
+      "prize": 200,
+      "count": 660966
+    },
+    {
+      "prize": 100,
+      "count": 990918
+    }
+  ],
+  "source": {
+    "news_id": "69823c3d80fc46d2b5fdbbef9fbc2809",
+    "official_url": "https://www.taiwanlottery.com/news/news/69823c3d80fc46d2b5fdbbef9fbc2809",
+    "scratch_id": "3ce02f5d017a4910a575650191b90550",
+    "fetched_at": "2026-12-11T21:05:31+08:00"
+  }
+}
