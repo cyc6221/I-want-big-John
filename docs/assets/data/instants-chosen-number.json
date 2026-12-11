@@ -99,9 +99,9 @@
   },
   {
     "chosen_number": "23",
-    "times": 5,
+    "times": 6,
     "win_times": 3,
-    "spent": 1900,
+    "spent": 2100,
     "prize_amount": 3300
   },
   {
@@ -197,9 +197,9 @@
   },
   {
     "chosen_number": "44",
-    "times": 21,
+    "times": 22,
     "win_times": 13,
-    "spent": 5000,
+    "spent": 5200,
     "prize_amount": 4900
   },
   {
@@ -287,6 +287,13 @@
     "prize_amount": 200
   },
   {
+    "chosen_number": "62",
+    "times": 1,
+    "win_times": 0,
+    "spent": 200,
+    "prize_amount": 0
+  },
+  {
     "chosen_number": "64",
     "times": 1,
     "win_times": 1,
@@ -302,9 +309,9 @@
   },
   {
     "chosen_number": "66",
-    "times": 2,
+    "times": 3,
     "win_times": 0,
-    "spent": 400,
+    "spent": 600,
     "prize_amount": 0
   },
   {
