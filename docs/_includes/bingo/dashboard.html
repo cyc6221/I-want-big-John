@@ -61,7 +61,6 @@ section: overview (latest draw) | recent (recent draws table) | numbers (1-80 he
         <button class="lotto-stats-pill" data-window="last_10" type="button">最近 10 期</button>
       </div>
     </div>
-    <p class="bingo-meta" id="bingo-dist-size"></p>
     <div class="bingo-dist" id="bingo-dist"><p class="bingo-meta">載入中…</p></div>
   </section>
   {%- endif -%}
@@ -86,16 +85,16 @@ section: overview (latest draw) | recent (recent draws table) | numbers (1-80 he
   <section class="bingo-notes" aria-labelledby="bingo-notes-title">
     <h2 id="bingo-notes-title">備註</h2>
     <ul>
-      <li>資料來源：<a href="https://www.taiwanlottery.com/lotto/info/bingo_bingo">台灣彩券 BINGO BINGO</a> 官方開獎結果，玩法說明見官網。</li>
+      <li>資料來源：<a href="https://www.taiwanlottery.com/lotto/info/bingo_bingo">台灣彩券 BINGO BINGO</a></li>
       <li id="bingo-meta">資料載入中…</li>
       {%- if section == "overview" or section == "recent" %}
-      <li>官方資料不含開獎時間，表中的時間依開獎規則推算（每天 07:05 起每 5 分鐘一期，共 203 期）。</li>
+      <li>開獎時間為依規則推算（07:05 起每 5 分鐘一期）。</li>
       {%- endif %}
       {%- if section == "numbers" %}
       <li id="bingo-heat-note"></li>
       {%- endif %}
       {%- if section == "distribution" %}
-      <li>大：20 個號碼中至少 13 個落在 41–80；小：至少 13 個落在 1–40；單／雙：至少 13 個為奇數／偶數；都沒達到 13 個則為「和」。</li>
+      <li>20 個號碼中至少 13 個在 41–80 為大、在 1–40 為小；至少 13 個為奇數為單、偶數為雙；否則為和。</li>
       {%- endif %}
       <li id="bingo-disclaimer"></li>
     </ul>
@@ -218,8 +217,8 @@ section: overview (latest draw) | recent (recent draws table) | numbers (1-80 he
       : `<span>出現最多：${list(top)}</span><span>出現最少：${list(bottom)}</span>`;
 
     $("heat-note").textContent = metric === "gap"
-      ? "連續未開：自上次開出該號碼後已隔幾期（0 表示最新一期就有開出）。"
-      : `每期開出 20 個號碼，理論上每個號碼每期出現的機率都是 25%；${WINDOW_LABEL[windowKey]}共 ${fmtInt(size)} 期，平均每個號碼約出現 ${fmtInt(Math.round(size * 0.25))} 次。顏色表示與平均的差距（以標準差計，越深差距越大，淺色代表在正常隨機波動範圍內）。`;
+      ? "連續未開：自上次開出後已隔幾期，0 表示最新一期有開出。"
+      : "每個號碼每期出現的機率都是 25%；顏色為與平均的差距，淺色屬正常隨機波動。";
 
     document.querySelectorAll("#bingo-window-ctl .lotto-stats-pill").forEach((b) => { b.disabled = metric === "gap"; });
   }
@@ -255,7 +254,6 @@ section: overview (latest draw) | recent (recent draws table) | numbers (1-80 he
       b.disabled = b.dataset.window !== "total" && history.length === 0;
     });
     const c = distCounts(distWindow);
-    $("dist-size").textContent = `${WINDOW_LABEL[distWindow]}，共 ${fmtInt(c.size)} 期`;
     $("dist").innerHTML = bar("大小", c.bigSmall, "大", "小") + bar("單雙", c.oddEven, "單", "雙");
   }
 
@@ -316,7 +314,7 @@ section: overview (latest draw) | recent (recent draws table) | numbers (1-80 he
     }
 
     if (stats) {
-      $("meta").textContent = `資料截至第 ${stats.as_of_draw_no} 期，統計共 ${fmtInt(stats.total_draws)} 期（更新於 ${timeLong(stats.generated_at)}）。資料由作者定期同步，可能落後一天左右。`;
+      $("meta").textContent = `資料截至第 ${stats.as_of_draw_no} 期（${timeLong(stats.generated_at)} 更新），可能晚一天左右。`;
     } else {
       $("meta").textContent = "";
     }
