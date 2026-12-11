@@ -1,6 +1,6 @@
 # scripts/bingo
 
-BINGO BINGO draw-data crawler. It is **not** part of `scripts/run.py`: it does not read `raw-data/` or write into `docs/`. It runs **locally** via `sync_local.py` (Windows Task Scheduler) and writes to the `bingo-data` branch. The GitHub Actions workflow `.github/workflows/update-bingo.yml` is kept for manual runs only: since 2026-12-02 the Taiwan Lottery API answers GitHub runner IPs with HTTP 403, while the same request from a home connection works.
+BINGO BINGO draw-data crawler. It is **not** part of `scripts/run.py`: it does not read `raw-data/` or write into `docs/`. It runs **locally** via `sync_local.py` (run by hand) and writes to the `bingo-data` branch. The GitHub Actions workflow `.github/workflows/update-bingo.yml` is kept for manual runs only: since 2026-12-02 the Taiwan Lottery API answers GitHub runner IPs with HTTP 403, while the same request from a home connection works.
 
 | File | Role |
 | --- | --- |
@@ -36,32 +36,22 @@ git switch main
 
 The branch has no shared history with `main` and is never merged into it. Only the local sync (and the manual workflow) pushes to it; the `main` ruleset does not apply (it targets `refs/heads/main` only).
 
-## Automatic local sync
+## Local sync
+
+Run it by hand whenever you open the project; it catches up on everything missed since the last run.
 
 ```powershell
-python scripts/bingo/sync_local.py            # fetch everything since the last stored day, commit, push
-python scripts/bingo/sync_local.py --no-push  # same, but only commit locally (testing)
+python scripts/bingo/sync_local.py                  # complete days up to yesterday, one commit per day, then push
+python scripts/bingo/sync_local.py --include-today  # also today's draws so far (one more commit for today each time)
+python scripts/bingo/sync_local.py --no-push        # commit locally only (testing)
 ```
 
 - First run creates a git worktree at `<repo>/.bingo-data` (git-ignored) and resets it to `origin/bingo-data` on every run; that data is derived, so nothing local is precious.
-- It fetches one day at a time, oldest first, starting from the newest `history/YYYY-MM-DD.json` (or yesterday, if later), and makes **one commit per day** (`data(bingo): update 2026-12-02 (draw N)`). A machine that was off for days catches up in one run (the API keeps about three years). If a day fails midway, the earlier days are still pushed and the run exits non-zero.
-- While the current day is still in progress, every run that sees new draws adds another commit for that day.
+- It fetches one day at a time, oldest first, starting from the newest `history/YYYY-MM-DD.json`, and makes **one commit per day** (`data(bingo): update 2026-12-02 (draw N)`). By default it stops at yesterday so every day is committed once, complete. The API keeps about three years. If a day fails midway, the earlier days are still pushed and the run exits non-zero.
 - A lock file (`.bingo-data.lock`) stops overlapping runs; a lock older than 1 hour is treated as stale.
-- Output is appended to `<repo>/.bingo-sync.log` (rotated at 512 KB). Exit code is non-zero on failure.
-- Pushing uses your normal git credentials (Git Credential Manager).
+- Output is appended to `<repo>/.bingo-sync.log` (rotated at 512 KB). Pushing uses your normal git credentials.
 
-Run it every 10 minutes from Task Scheduler (`StartWhenAvailable` runs a missed run after wake-up; `pythonw.exe` avoids a console window). Adjust the paths:
-
-```powershell
-$repo = "C:\Users\LENOVO\Desktop\I-want-big-John"
-$python = (Get-Command pythonw.exe).Source
-$action = New-ScheduledTaskAction -Execute $python -Argument "scripts\bingo\sync_local.py" -WorkingDirectory $repo
-$trigger = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 10)
-$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Minutes 15)
-Register-ScheduledTask -TaskName "IWBJ bingo sync" -Action $action -Trigger $trigger -Settings $settings
-```
-
-Remove it with `Unregister-ScheduledTask -TaskName "IWBJ bingo sync" -Confirm:$false`.
+`latest.json` therefore lags by up to a day; that is intended. To get near-real-time data again, run it from Task Scheduler with `--include-today` every 10 minutes.
 
 ## Run manually without touching the branch
 

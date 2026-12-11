@@ -1,16 +1,16 @@
 """Run the BINGO update on this machine and push the result to `bingo-data`.
 
-    python scripts/bingo/sync_local.py [--no-push] [--data-dir DIR]
+    python scripts/bingo/sync_local.py [--include-today] [--no-push] [--data-dir DIR]
 
 The GitHub Actions runners are blocked by the Taiwan Lottery API (HTTP 403),
-so the crawl runs locally instead (e.g. from Windows Task Scheduler).
+so the crawl runs locally instead (run by hand whenever the project is opened).
 
 Each run:
   1. keeps a dedicated `git worktree` of `bingo-data` (default: <repo>/.bingo-data)
      and resets it to origin/bingo-data (the data is derived, so local state
      is disposable);
-  2. fetches day by day, oldest first, from the newest stored day up to today,
-     so a machine that was off for days catches up in one run;
+  2. fetches day by day, oldest first, from the newest stored day up to the last complete day
+     (yesterday; --include-today adds today), so a machine that was off for days catches up in one run;
   3. runs update_bingo.py --day D for each day and makes one commit per day
      that brought new draws;
   4. pushes the commits to `bingo-data` (also the ones made before a failure).
@@ -111,14 +111,15 @@ def newest_stored_day(data_dir: Path) -> date | None:
     return max(days) if days else None
 
 
-def days_to_fetch(newest: date | None, today: date) -> list[date]:
-    """Oldest first, from the newest stored day (or yesterday, if later) up to today.
+def days_to_fetch(newest: date | None, today: date, include_today: bool) -> list[date]:
+    """Oldest first, from the newest stored day up to the last complete day (or today).
 
-    Re-fetching the newest stored day completes it if it was partial; yesterday is
-    always re-checked so its last draws (23:55) are never missed.
+    The newest stored day is re-fetched in case it was partial; once complete it
+    brings nothing new and makes no commit.
     """
-    start = min(newest, today - timedelta(days=1)) if newest else today - timedelta(days=1)
-    return [start + timedelta(days=i) for i in range((today - start).days + 1)]
+    end = today if include_today else today - timedelta(days=1)
+    start = min(newest, end) if newest else end
+    return [start + timedelta(days=i) for i in range((end - start).days + 1)]
 
 
 def run_update(data_dir: Path, day: date) -> None:
@@ -158,11 +159,11 @@ def commit_day(data_dir: Path, day: date) -> bool:
     return True
 
 
-def sync(data_dir: Path, push: bool) -> None:
+def sync(data_dir: Path, push: bool, include_today: bool) -> None:
     prepare_worktree(data_dir)
 
     newest = newest_stored_day(data_dir)
-    days = days_to_fetch(newest, today_taipei())
+    days = days_to_fetch(newest, today_taipei(), include_today)
     log(f"newest stored day: {newest}; fetching {days[0]} .. {days[-1]} ({len(days)} days, one commit per day)")
     if newest is None:
         log("warning: no stored history found")
@@ -191,6 +192,7 @@ def sync(data_dir: Path, push: bool) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--data-dir", type=Path, default=REPO_ROOT / ".bingo-data", help="worktree for the bingo-data branch")
+    parser.add_argument("--include-today", action="store_true", help="also fetch today's draws so far (default: only complete days, up to yesterday)")
     parser.add_argument("--no-push", action="store_true", help="commit locally but do not push (for testing)")
     args = parser.parse_args()
 
@@ -202,7 +204,7 @@ def main() -> int:
         log(f"ERROR: {exc}")
         return 1
     try:
-        sync(data_dir, push=not args.no_push)
+        sync(data_dir, push=not args.no_push, include_today=args.include_today)
     except SyncError as exc:
         log(f"ERROR: {exc}")
         return 1
