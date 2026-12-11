@@ -1,25 +1,25 @@
 {
   "summary": {
-    "total_draws": 1959,
+    "total_draws": 1968,
     "date_start": "2008-01-24",
-    "date_end": "2026-10-29",
-    "total_sales": 239489797200,
-    "total_bets": 2394897972,
-    "total_prize": 786178659283,
-    "avg_sales": 122251045,
-    "avg_bets": 1222510,
-    "avg_prize": 401316314,
-    "overall_prize_rate": 3.2827,
+    "date_end": "2026-11-30",
+    "total_sales": 240038081400,
+    "total_bets": 2400380814,
+    "total_prize": 787761612501,
+    "avg_sales": 121970570,
+    "avg_bets": 1219706,
+    "avg_prize": 400285372,
+    "overall_prize_rate": 3.2818,
     "latest_draw": {
-      "date": "2026-10-29",
-      "sales": 58453200,
-      "bets": 584532,
-      "prize": 249131185
+      "date": "2026-11-30",
+      "sales": 58308500,
+      "bets": 583085,
+      "prize": 107850781
     },
     "recent_30_avg": {
-      "sales": 58634783,
-      "bets": 586348,
-      "prize": 222742929
+      "sales": 60170940,
+      "bets": 601709,
+      "prize": 206044124
     }
   },
   "series": {
@@ -23531,6 +23531,114 @@
         "avg_bets": 584532,
         "avg_prize": 249131185,
         "prize_rate": 4.2621
+      },
+      {
+        "label": "2026-11-02",
+        "date": "2026-11-02",
+        "draws": 1,
+        "sales": 62908700,
+        "bets": 629087,
+        "prize": 271242569,
+        "avg_sales": 62908700,
+        "avg_bets": 629087,
+        "avg_prize": 271242569,
+        "prize_rate": 4.3117
+      },
+      {
+        "label": "2026-11-05",
+        "date": "2026-11-05",
+        "draws": 1,
+        "sales": 62768900,
+        "bets": 627689,
+        "prize": 293602863,
+        "avg_sales": 62768900,
+        "avg_bets": 627689,
+        "avg_prize": 293602863,
+        "prize_rate": 4.6775
+      },
+      {
+        "label": "2026-11-09",
+        "date": "2026-11-09",
+        "draws": 1,
+        "sales": 68653100,
+        "bets": 686531,
+        "prize": 319066267,
+        "avg_sales": 68653100,
+        "avg_bets": 686531,
+        "avg_prize": 319066267,
+        "prize_rate": 4.6475
+      },
+      {
+        "label": "2026-11-12",
+        "date": "2026-11-12",
+        "draws": 1,
+        "sales": 72512900,
+        "bets": 725129,
+        "prize": 345657361,
+        "avg_sales": 72512900,
+        "avg_bets": 725129,
+        "avg_prize": 345657361,
+        "prize_rate": 4.7668
+      },
+      {
+        "label": "2026-11-16",
+        "date": "2026-11-16",
+        "draws": 1,
+        "sales": 57277300,
+        "bets": 572773,
+        "prize": 45975114,
+        "avg_sales": 57277300,
+        "avg_bets": 572773,
+        "avg_prize": 45975114,
+        "prize_rate": 0.8027
+      },
+      {
+        "label": "2026-11-19",
+        "date": "2026-11-19",
+        "draws": 1,
+        "sales": 53662000,
+        "bets": 536620,
+        "prize": 46147768,
+        "avg_sales": 53662000,
+        "avg_bets": 536620,
+        "avg_prize": 46147768,
+        "prize_rate": 0.86
+      },
+      {
+        "label": "2026-11-23",
+        "date": "2026-11-23",
+        "draws": 1,
+        "sales": 58392400,
+        "bets": 583924,
+        "prize": 67472888,
+        "avg_sales": 58392400,
+        "avg_bets": 583924,
+        "avg_prize": 67472888,
+        "prize_rate": 1.1555
+      },
+      {
+        "label": "2026-11-26",
+        "date": "2026-11-26",
+        "draws": 1,
+        "sales": 53800400,
+        "bets": 538004,
+        "prize": 85937607,
+        "avg_sales": 53800400,
+        "avg_bets": 538004,
+        "avg_prize": 85937607,
+        "prize_rate": 1.5973
+      },
+      {
+        "label": "2026-11-30",
+        "date": "2026-11-30",
+        "draws": 1,
+        "sales": 58308500,
+        "bets": 583085,
+        "prize": 107850781,
+        "avg_sales": 58308500,
+        "avg_bets": 583085,
+        "avg_prize": 107850781,
+        "prize_rate": 1.8497
       }
     ],
     "weekly": [
@@ -35293,6 +35401,66 @@
         "avg_bets": 553358,
         "avg_prize": 238487406,
         "prize_rate": 4.3098
+      },
+      {
+        "label": "2026-11-02 週",
+        "date": "2026-11-02",
+        "draws": 2,
+        "sales": 125677600,
+        "bets": 1256776,
+        "prize": 564845432,
+        "avg_sales": 62838800,
+        "avg_bets": 628388,
+        "avg_prize": 282422716,
+        "prize_rate": 4.4944
+      },
+      {
+        "label": "2026-11-09 週",
+        "date": "2026-11-09",
+        "draws": 2,
+        "sales": 141166000,
+        "bets": 1411660,
+        "prize": 664723628,
+        "avg_sales": 70583000,
+        "avg_bets": 705830,
+        "avg_prize": 332361814,
+        "prize_rate": 4.7088
+      },
+      {
+        "label": "2026-11-16 週",
+        "date": "2026-11-16",
+        "draws": 2,
+        "sales": 110939300,
+        "bets": 1109393,
+        "prize": 92122882,
+        "avg_sales": 55469650,
+        "avg_bets": 554696,
+        "avg_prize": 46061441,
+        "prize_rate": 0.8304
+      },
+      {
+        "label": "2026-11-23 週",
+        "date": "2026-11-23",
+        "draws": 2,
+        "sales": 112192800,
+        "bets": 1121928,
+        "prize": 153410495,
+        "avg_sales": 56096400,
+        "avg_bets": 560964,
+        "avg_prize": 76705248,
+        "prize_rate": 1.3674
+      },
+      {
+        "label": "2026-11-30 週",
+        "date": "2026-11-30",
+        "draws": 1,
+        "sales": 58308500,
+        "bets": 583085,
+        "prize": 107850781,
+        "avg_sales": 58308500,
+        "avg_bets": 583085,
+        "avg_prize": 107850781,
+        "prize_rate": 1.8497
       }
     ],
     "monthly": [
@@ -38007,6 +38175,18 @@
         "avg_bets": 552310,
         "avg_prize": 196386997,
         "prize_rate": 3.5557
+      },
+      {
+        "label": "2026-11",
+        "date": "2026-11-01",
+        "draws": 9,
+        "sales": 548284200,
+        "bets": 5482842,
+        "prize": 1582953218,
+        "avg_sales": 60920467,
+        "avg_bets": 609205,
+        "avg_prize": 175883691,
+        "prize_rate": 2.8871
       }
     ],
     "yearly": [
@@ -38229,14 +38409,14 @@
       {
         "label": "2026",
         "date": "2026-01-01",
-        "draws": 87,
-        "sales": 9570148100,
-        "bets": 95701481,
-        "prize": 31993947832,
-        "avg_sales": 110001702,
-        "avg_bets": 1100017,
-        "avg_prize": 367746527,
-        "prize_rate": 3.3431
+        "draws": 96,
+        "sales": 10118432300,
+        "bets": 101184323,
+        "prize": 33576901050,
+        "avg_sales": 105400336,
+        "avg_bets": 1054003,
+        "avg_prize": 349759386,
+        "prize_rate": 3.3184
       }
     ]
   }
