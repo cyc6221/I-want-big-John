@@ -1,0 +1,255 @@
+{%- comment -%}
+BINGO BINGO dashboard. Reads the JSON files that scripts/bingo/sync_local.py pushes to the
+`bingo-data` branch, straight from raw.githubusercontent.com (CORS-enabled), so the page needs no
+rebuild when data changes. Usage: {% include bingo/dashboard.html %}
+{%- endcomment -%}
+<div class="bingo" id="bingo-root">
+  <p class="bingo-meta" id="bingo-meta">資料載入中…</p>
+
+  <section class="card" aria-labelledby="bingo-latest-title">
+    <div class="bingo-head">
+      <h2 id="bingo-latest-title">最新一期</h2>
+      <div class="bingo-controls" id="bingo-order-ctl">
+        <button class="lotto-stats-pill is-active" data-order="sorted" type="button">依號碼排序</button>
+        <button class="lotto-stats-pill" data-order="drawn" type="button">依開出順序</button>
+      </div>
+    </div>
+    <div id="bingo-latest"><p class="bingo-meta">載入中…</p></div>
+  </section>
+
+  <section class="card" aria-labelledby="bingo-heat-title">
+    <div class="bingo-head">
+      <h2 id="bingo-heat-title">號碼 1–80 統計</h2>
+      <div class="bingo-controls">
+        <div class="lotto-stats-controls" id="bingo-metric-ctl">
+          <button class="lotto-stats-pill is-active" data-metric="count" type="button">出現次數</button>
+          <button class="lotto-stats-pill" data-metric="gap" type="button">連續未開</button>
+        </div>
+        <div class="lotto-stats-controls" id="bingo-window-ctl">
+          <button class="lotto-stats-pill is-active" data-window="total" type="button">全部</button>
+          <button class="lotto-stats-pill" data-window="last_100" type="button">最近 100 期</button>
+          <button class="lotto-stats-pill" data-window="last_50" type="button">最近 50 期</button>
+          <button class="lotto-stats-pill" data-window="last_10" type="button">最近 10 期</button>
+        </div>
+      </div>
+    </div>
+    <div id="bingo-heat-wrap"><p class="bingo-meta">載入中…</p></div>
+    <p class="bingo-note" id="bingo-heat-note"></p>
+  </section>
+
+  <section class="card" aria-labelledby="bingo-dist-title">
+    <div class="bingo-head">
+      <h2 id="bingo-dist-title">大小與單雙</h2>
+    </div>
+    <div class="bingo-dist" id="bingo-dist"><p class="bingo-meta">載入中…</p></div>
+    <p class="bingo-note">大：20 個號碼中至少 13 個落在 41–80；小：至少 13 個落在 1–40；單／雙：至少 13 個為奇數／偶數；都沒達到 13 個則為「和」。</p>
+  </section>
+
+  <section class="card" aria-labelledby="bingo-recent-title">
+    <div class="bingo-head">
+      <h2 id="bingo-recent-title">近期開獎</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>期別</th><th>開獎時間</th><th>開獎號碼</th><th>超級獎號</th><th>大小</th><th>單雙</th></tr>
+        </thead>
+        <tbody id="bingo-recent"></tbody>
+      </table>
+    </div>
+    <div class="bingo-more"><button class="lotto-stats-pill" id="bingo-more" type="button" hidden>顯示更多</button></div>
+  </section>
+
+  <p class="bingo-note" id="bingo-disclaimer"></p>
+</div>
+
+<script>
+(() => {
+  const BASE = "https://raw.githubusercontent.com/cyc6221/I-want-big-John/bingo-data/data/bingo/";
+  const PAGE_STEP = 30;
+
+  const $ = (id) => document.getElementById("bingo-" + id);
+  const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmtInt = (n) => Number(n).toLocaleString("en-US");
+
+  async function load(name) {
+    const res = await fetch(BASE + name, { cache: "no-cache" });
+    if (!res.ok) throw new Error(name + " HTTP " + res.status);
+    return res.json();
+  }
+
+  // draw_time looks like 2026-12-10T23:55:00+08:00; slice it, never convert time zones.
+  function parseTime(iso) {
+    const m = /^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/.exec(String(iso));
+    return m ? { y: m[1], mo: m[2], d: m[3], h: m[4], mi: m[5] } : null;
+  }
+  const timeLong = (iso) => { const t = parseTime(iso); return t ? `${t.y}-${t.mo}-${t.d} ${t.h}:${t.mi}` : "—"; };
+  const timeShort = (iso) => { const t = parseTime(iso); return t ? `${t.mo}/${t.d} ${t.h}:${t.mi}` : "—"; };
+
+  function showError(id, err) {
+    $(id).innerHTML = '<p class="bingo-error">資料載入失敗，請稍後再試。</p>';
+    console.error(err);
+  }
+
+  /* ---------- Latest draw ---------- */
+  let latest = null;
+  let ballOrder = "sorted";
+
+  function renderLatest() {
+    if (!latest) return;
+    const nums = ballOrder === "drawn" ? latest.draw_order : latest.numbers;
+    const balls = nums.map((n) => `<span class="ball${n === latest.super_number ? " ball--red" : ""}">${esc(n)}</span>`).join("");
+    const derived = latest.draw_time_derived ? "（時間依開獎規則推算）" : "";
+    $("latest").innerHTML =
+      `<div class="bingo-latest-info"><span class="bingo-latest-no">第 ${esc(latest.draw_no)} 期</span>` +
+      `<span class="bingo-latest-time">${esc(timeLong(latest.draw_time))}${derived}</span></div>` +
+      `<div class="bingo-balls" aria-label="開獎號碼">${balls}</div>` +
+      `<div class="bingo-tags">` +
+      `<span class="bingo-tag">超級獎號 <b>${esc(latest.super_number)}</b></span>` +
+      `<span class="bingo-tag">大小 <b>${esc(latest.big_small)}</b></span>` +
+      `<span class="bingo-tag">單雙 <b>${esc(latest.odd_even)}</b></span></div>`;
+  }
+
+  /* ---------- Heatmap ---------- */
+  let stats = null;
+  let metric = "count";
+  let windowKey = "total";
+
+  const WINDOW_LABEL = { total: "全部", last_100: "最近 100 期", last_50: "最近 50 期", last_10: "最近 10 期" };
+
+  function windowSize(key) {
+    if (key === "total") return stats.total_draws;
+    return Math.min(Number(key.split("_")[1]), stats.total_draws);
+  }
+
+  const RED = "185, 28, 28";
+  const BLUE = "29, 78, 216";
+
+  // count: diverging scale around the expected count, in standard deviations of a
+  //        binomial(size, 20/80), so random noise stays pale. gap: plain low -> high scale.
+  function cellStyle(v, min, max, size) {
+    let rgb;
+    let t;
+    if (metric === "gap") {
+      rgb = BLUE;
+      t = (v - min) / (max - min || 1);
+      return { bg: `rgba(${rgb},${(0.06 + 0.72 * t).toFixed(3)})`, dark: t > 0.55 };
+    }
+    const expected = size * 0.25;
+    const sigma = Math.sqrt(size * 0.25 * 0.75) || 1;
+    const z = Math.max(-3, Math.min(3, (v - expected) / sigma));
+    t = Math.abs(z) / 3;
+    rgb = z >= 0 ? RED : BLUE;
+    return { bg: `rgba(${rgb},${(0.04 + 0.74 * t).toFixed(3)})`, dark: t > 0.6 };
+  }
+
+  function renderHeat() {
+    if (!stats) return;
+    const values = [];
+    for (let n = 1; n <= 80; n++) {
+      const s = stats.numbers[String(n)];
+      values.push({ n, v: metric === "gap" ? s.draws_since_last : s[windowKey] });
+    }
+    const min = Math.min(...values.map((x) => x.v));
+    const max = Math.max(...values.map((x) => x.v));
+    const size = windowSize(windowKey);
+
+    const cells = values.map(({ n, v }) => {
+      const { bg, dark } = cellStyle(v, min, max, size);
+      const tip = metric === "gap"
+        ? `${n} 號：已連續 ${v} 期未開出`
+        : `${n} 號：${WINDOW_LABEL[windowKey]}（${size} 期）開出 ${v} 次，約 ${(v / size * 100).toFixed(1)}%`;
+      return `<div class="bingo-cell" role="listitem" title="${esc(tip)}" aria-label="${esc(tip)}" style="background:${bg};color:${dark ? "#fff" : "var(--text)"}"><b>${n}</b><span>${v}</span></div>`;
+    }).join("");
+
+    const legend = metric === "gap"
+      ? `<span>剛開過</span><span class="bingo-legend__bar bingo-legend__bar--seq"></span><span>很久沒開（${max} 期）</span>`
+      : `<span>偏少</span><span class="bingo-legend__bar bingo-legend__bar--div"></span><span>偏多</span>`;
+
+    $("heat-wrap").innerHTML =
+      `<div class="bingo-heat" role="list">${cells}</div>` +
+      `<div class="bingo-legend">${legend}</div>` +
+      `<div class="bingo-extremes" id="bingo-extremes"></div>`;
+
+    const sorted = values.slice().sort((a, b) => b.v - a.v || a.n - b.n);
+    const list = (items) => items.map((x) => `<b>${x.n}</b>（${x.v}）`).join("、");
+    const top = sorted.slice(0, 5);
+    const bottom = sorted.slice(-5).reverse();
+    $("extremes").innerHTML = metric === "gap"
+      ? `<span>最久沒開：${list(top)}</span><span>剛開過：${list(bottom)}</span>`
+      : `<span>出現最多：${list(top)}</span><span>出現最少：${list(bottom)}</span>`;
+
+    $("heat-note").textContent = metric === "gap"
+      ? "連續未開：自上次開出該號碼後已隔幾期（0 表示最新一期就有開出）。"
+      : `每期開出 20 個號碼，理論上每個號碼每期出現的機率都是 25%；${WINDOW_LABEL[windowKey]}共 ${fmtInt(size)} 期，平均每個號碼約出現 ${fmtInt(Math.round(size * 0.25))} 次。顏色表示與平均的差距（以標準差計，越深差距越大，淺色代表在正常隨機波動範圍內）。`;
+
+    document.querySelectorAll("#bingo-window-ctl .lotto-stats-pill").forEach((b) => { b.disabled = metric === "gap"; });
+  }
+
+  /* ---------- Distribution ---------- */
+  function bar(title, counts, a, b) {
+    const total = (counts[a] || 0) + (counts["和"] || 0) + (counts[b] || 0);
+    const parts = [[a, "a"], ["和", "tie"], [b, "b"]];
+    const pct = (k) => total ? (counts[k] || 0) / total * 100 : 0;
+    const segs = parts.map(([k, cls]) => `<div class="bingo-bar__${cls}" style="width:${pct(k).toFixed(2)}%">${pct(k) >= 14 ? esc(k) + " " + pct(k).toFixed(1) + "%" : ""}</div>`).join("");
+    const legend = parts.map(([k]) => `<span>${esc(k)}：${fmtInt(counts[k] || 0)} 期（${pct(k).toFixed(1)}%）</span>`).join("");
+    return `<div><h3>${esc(title)}</h3><div class="bingo-bar" role="img" aria-label="${esc(title)}分布">${segs}</div><div class="bingo-bar-legend">${legend}</div></div>`;
+  }
+
+  function renderDist() {
+    $("dist").innerHTML = bar("大小", stats.big_small, "大", "小") + bar("單雙", stats.odd_even, "單", "雙");
+  }
+
+  /* ---------- Recent draws ---------- */
+  let history = [];
+  let shown = 0;
+
+  function drawRow(d) {
+    const balls = d.numbers.map((n) => `<span class="small-ball${n === d.super_number ? " small-ball--special" : ""}">${esc(n)}</span>`).join("");
+    return `<tr><td>${esc(d.draw_no)}</td><td>${esc(timeShort(d.draw_time))}</td>` +
+      `<td><div class="bingo-nums">${balls}</div></td><td>${esc(d.super_number)}</td><td>${esc(d.big_small)}</td><td>${esc(d.odd_even)}</td></tr>`;
+  }
+
+  function renderRecent(more) {
+    shown = Math.min(history.length, more ? shown + PAGE_STEP : PAGE_STEP);
+    $("recent").innerHTML = history.slice(0, shown).map(drawRow).join("");
+    $("more").hidden = shown >= history.length;
+  }
+
+  /* ---------- Wire up ---------- */
+  function bindPills(ctlId, attr, onPick) {
+    const ctl = $(ctlId);
+    ctl.addEventListener("click", (event) => {
+      const btn = event.target.closest("button[data-" + attr + "]");
+      if (!btn || btn.disabled) return;
+      ctl.querySelectorAll(".lotto-stats-pill").forEach((b) => b.classList.toggle("is-active", b === btn));
+      onPick(btn.dataset[attr]);
+    });
+  }
+
+  bindPills("order-ctl", "order", (v) => { ballOrder = v; renderLatest(); });
+  bindPills("metric-ctl", "metric", (v) => { metric = v; renderHeat(); });
+  bindPills("window-ctl", "window", (v) => { windowKey = v; renderHeat(); });
+  $("more").addEventListener("click", () => renderRecent(true));
+
+  Promise.allSettled([load("latest.json"), load("stats.json"), load("history.json")]).then(([l, s, h]) => {
+    if (l.status === "fulfilled") { latest = l.value; renderLatest(); } else { showError("latest", l.reason); }
+    if (s.status === "fulfilled") {
+      stats = s.value;
+      renderHeat();
+      renderDist();
+      $("disclaimer").textContent = stats.disclaimer || "";
+    } else {
+      showError("heat-wrap", s.reason);
+      showError("dist", s.reason);
+    }
+    if (h.status === "fulfilled") { history = h.value.draws; renderRecent(false); } else { console.error(h.reason); $("recent").innerHTML = '<tr><td colspan="6">資料載入失敗，請稍後再試。</td></tr>'; }
+
+    if (stats) {
+      $("meta").textContent = `資料截至第 ${stats.as_of_draw_no} 期，統計共 ${fmtInt(stats.total_draws)} 期（更新於 ${timeLong(stats.generated_at)}）。資料由作者定期同步，可能落後一天左右。`;
+    } else {
+      $("meta").textContent = "";
+    }
+  });
+})();
+</script>

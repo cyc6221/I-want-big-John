@@ -1,0 +1,243 @@
+/* _sass/components/_bingo.scss
+   BINGO BINGO dashboard (_includes/bingo/dashboard.html): latest draw, number
+   heatmap, big/small + odd/even distribution and a recent-draws table. */
+
+.bingo{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* let wide tables scroll inside .table-wrap instead of widening the page */
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.bingo .card{ margin: 0; }
+
+.bingo-meta{
+  margin: 0;
+  color: var(--text-muted);
+  font-size: .9rem;
+}
+
+.bingo-head{
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: .9rem;
+}
+
+.bingo-head h2{
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.bingo-controls{
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem .9rem;
+}
+
+.bingo-note{
+  margin: .75rem 0 0;
+  color: var(--text-muted);
+  font-size: .85rem;
+}
+
+.bingo-error{
+  margin: 0;
+  color: var(--accent-strong);
+  font-size: .92rem;
+}
+
+/* ===== Latest draw ===== */
+.bingo-latest-info{
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1rem;
+  align-items: baseline;
+  margin-bottom: .9rem;
+}
+
+.bingo-latest-no{
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.bingo-latest-time{
+  color: var(--text-muted);
+  font-size: .9rem;
+}
+
+.bingo-balls{
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.bingo-balls .ball{
+  width: 38px;
+  height: 38px;
+  font-size: .95rem;
+}
+
+.bingo-tags{
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: .9rem;
+}
+
+.bingo-tag{
+  padding: .25rem .7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.bingo-tag b{ color: var(--accent-strong); }
+
+/* ===== Heatmap ===== */
+.bingo-heat{
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.bingo-cell{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: .2rem 0;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.bingo-cell b{ font-size: 1rem; }
+.bingo-cell span{ font-size: .72rem; opacity: .85; }
+
+.bingo-legend{
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-top: .9rem;
+  color: var(--text-muted);
+  font-size: .85rem;
+}
+
+.bingo-legend__bar{
+  flex: 0 1 180px;
+  height: 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.bingo-legend__bar--seq{
+  background: linear-gradient(90deg, rgba(29, 78, 216, .06), rgba(29, 78, 216, .78));
+}
+
+.bingo-legend__bar--div{
+  background: linear-gradient(90deg, rgba(29, 78, 216, .78), rgba(29, 78, 216, .04) 50%, rgba(185, 28, 28, .04) 50%, rgba(185, 28, 28, .78));
+}
+
+.bingo-extremes{
+  display: grid;
+  gap: .3rem;
+  margin: .9rem 0 0;
+  font-size: .92rem;
+}
+
+.bingo-extremes b{ color: var(--ink); }
+
+.lotto-stats-pill:disabled{
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+/* ===== Distribution bars ===== */
+.bingo-dist{
+  display: grid;
+  gap: 1.1rem;
+}
+
+.bingo-dist h3{
+  margin: 0 0 .45rem;
+  font-size: .98rem;
+}
+
+.bingo-bar{
+  display: flex;
+  height: 30px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.bingo-bar > div{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2px;
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.bingo-bar__a{ background: var(--accent); }
+.bingo-bar > .bingo-bar__tie{ background: var(--border-strong); color: var(--text); }
+.bingo-bar__b{ background: var(--ink); }
+
+.bingo-bar-legend{
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem 1.1rem;
+  margin-top: .45rem;
+  color: var(--text-muted);
+  font-size: .88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== Recent draws ===== */
+.bingo-nums{
+  display: grid;
+  grid-template-columns: repeat(10, 1.6rem);
+  gap: .2rem;
+}
+
+.bingo-nums .small-ball{
+  width: 1.6rem;
+  height: 1.6rem;
+  font-size: .8rem;
+  background: var(--gold-soft);
+  border-color: var(--gold-border);
+  color: var(--gold-ink);
+}
+
+.bingo-nums .small-ball--special{
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.bingo-more{
+  display: flex;
+  justify-content: center;
+  margin-top: .9rem;
+}
+
+@media (max-width: 520px){
+  .bingo-balls .ball{ width: 32px; height: 32px; font-size: .85rem; }
+  .bingo-cell{ min-height: 2.7rem; }
+  .bingo-cell b{ font-size: .88rem; }
+  .bingo-cell span{ font-size: .62rem; }
+  .bingo-heat{ gap: 3px; }
+}
