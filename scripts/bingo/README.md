@@ -6,8 +6,8 @@ BINGO BINGO draw-data crawler. It is **not** part of `scripts/run.py`: it does n
 | --- | --- |
 | `fetch_bingo.py` | Calls the official API (`api.taiwanlottery.com/TLCAPIWeB/Lottery/BingoResult`), validates and normalises draws. Any network/shape problem raises `BingoFetchError`. |
 | `bingo_statistics.py` | Builds `stats.json` from the full history (named to avoid shadowing the stdlib `statistics`). |
-| `update_bingo.py` | CLI: fetch today + yesterday (+ `--backfill-days N`), keep only unseen `draw_no`s, rewrite JSON only if something is new. |
-| `sync_local.py` | Local driver: keeps a `bingo-data` worktree, works out the backfill from the newest stored day, runs `update_bingo.py`, commits and pushes. |
+| `update_bingo.py` | CLI: fetch today + yesterday (+ `--backfill-days N`, or only `--day YYYY-MM-DD`), keep only unseen `draw_no`s, rewrite JSON only if something is new. |
+| `sync_local.py` | Local driver: keeps a `bingo-data` worktree, runs `update_bingo.py --day D` for each day since the newest stored one, one commit per day, then pushes. |
 
 ## Data layout (on the `bingo-data` branch)
 
@@ -44,7 +44,8 @@ python scripts/bingo/sync_local.py --no-push  # same, but only commit locally (t
 ```
 
 - First run creates a git worktree at `<repo>/.bingo-data` (git-ignored) and resets it to `origin/bingo-data` on every run; that data is derived, so nothing local is precious.
-- The backfill length is computed from the newest `history/YYYY-MM-DD.json`, so a machine that was off for days catches up in one run (the API keeps about three years).
+- It fetches one day at a time, oldest first, starting from the newest `history/YYYY-MM-DD.json` (or yesterday, if later), and makes **one commit per day** (`data(bingo): update 2026-12-02 (draw N)`). A machine that was off for days catches up in one run (the API keeps about three years). If a day fails midway, the earlier days are still pushed and the run exits non-zero.
+- While the current day is still in progress, every run that sees new draws adds another commit for that day.
 - A lock file (`.bingo-data.lock`) stops overlapping runs; a lock older than 1 hour is treated as stale.
 - Output is appended to `<repo>/.bingo-sync.log` (rotated at 512 KB). Exit code is non-zero on failure.
 - Pushing uses your normal git credentials (Git Credential Manager).

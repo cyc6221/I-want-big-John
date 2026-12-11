@@ -9,10 +9,11 @@ Each run:
   1. keeps a dedicated `git worktree` of `bingo-data` (default: <repo>/.bingo-data)
      and resets it to origin/bingo-data (the data is derived, so local state
      is disposable);
-  2. works out how far back to fetch from the newest stored day, so a
-     machine that was off for days catches up in one run;
-  3. runs update_bingo.py;
-  4. commits and pushes to `bingo-data` only if there is something new.
+  2. fetches day by day, oldest first, from the newest stored day up to today,
+     so a machine that was off for days catches up in one run;
+  3. runs update_bingo.py --day D for each day and makes one commit per day
+     that brought new draws;
+  4. pushes the commits to `bingo-data` (also the ones made before a failure).
 
 Exit code is non-zero on any failure (API, git, lock held).
 """
@@ -23,7 +24,7 @@ import os
 import subprocess
 import sys
 import time
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -110,21 +111,21 @@ def newest_stored_day(data_dir: Path) -> date | None:
     return max(days) if days else None
 
 
-def backfill_days_needed(newest: date | None, today: date) -> int:
-    """update_bingo.py fetches today + yesterday + N earlier days (offsets 0..N+1).
+def days_to_fetch(newest: date | None, today: date) -> list[date]:
+    """Oldest first, from the newest stored day (or yesterday, if later) up to today.
 
-    Re-fetching the newest stored day itself completes it if it was partial.
+    Re-fetching the newest stored day completes it if it was partial; yesterday is
+    always re-checked so its last draws (23:55) are never missed.
     """
-    if newest is None:
-        return 0
-    return max((today - newest).days - 1, 0)
+    start = min(newest, today - timedelta(days=1)) if newest else today - timedelta(days=1)
+    return [start + timedelta(days=i) for i in range((today - start).days + 1)]
 
 
-def run_update(data_dir: Path, backfill: int) -> None:
+def run_update(data_dir: Path, day: date) -> None:
     env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
     env.pop("GITHUB_OUTPUT", None)
     result = subprocess.run(
-        [sys.executable, str(SCRIPT_DIR / "update_bingo.py"), "--data-dir", str(data_dir), "--backfill-days", str(backfill)],
+        [sys.executable, str(SCRIPT_DIR / "update_bingo.py"), "--data-dir", str(data_dir), "--day", day.isoformat()],
         capture_output=True,
         text=True,
         encoding="utf-8",
@@ -145,32 +146,46 @@ def latest_draw_no(data_dir: Path) -> str:
     return str(latest["draw_no"])
 
 
+def commit_day(data_dir: Path, day: date) -> bool:
+    """Fetch one day and commit it; False if that day brought nothing new."""
+    run_update(data_dir, day)
+    git(data_dir, "add", "data/bingo")
+    if git(data_dir, "diff", "--cached", "--quiet", check=False).returncode == 0:
+        return False
+    draw_no = latest_draw_no(data_dir)
+    git(data_dir, "commit", "-m", f"data(bingo): update {day.isoformat()} (draw {draw_no})")
+    log(f"committed {day}: latest draw {draw_no}")
+    return True
+
+
 def sync(data_dir: Path, push: bool) -> None:
     prepare_worktree(data_dir)
 
     newest = newest_stored_day(data_dir)
-    today = today_taipei()
-    backfill = backfill_days_needed(newest, today)
-    log(f"newest stored day: {newest}; today: {today}; backfill-days: {backfill}")
+    days = days_to_fetch(newest, today_taipei())
+    log(f"newest stored day: {newest}; fetching {days[0]} .. {days[-1]} ({len(days)} days, one commit per day)")
     if newest is None:
-        log("warning: no stored history found; fetching today and yesterday only")
+        log("warning: no stored history found")
 
-    run_update(data_dir, backfill)
+    commits = 0
+    failure: SyncError | None = None
+    for day in days:
+        try:
+            commits += commit_day(data_dir, day)
+        except SyncError as exc:
+            failure = exc  # keep and push the days that already succeeded
+            break
 
-    git(data_dir, "add", "data/bingo")
-    if git(data_dir, "diff", "--cached", "--quiet", check=False).returncode == 0:
+    if commits and push:
+        git(data_dir, "push", REMOTE, f"HEAD:{BRANCH}")
+        log(f"pushed {commits} commit(s) to {REMOTE}/{BRANCH}")
+    elif commits:
+        log(f"--no-push: {commits} commit(s) kept locally, not pushed")
+    else:
         log("nothing to commit")
-        return
 
-    draw_no = latest_draw_no(data_dir)
-    git(data_dir, "commit", "-m", f"data(bingo): update draw {draw_no}")
-    log(f"committed: update draw {draw_no}")
-
-    if not push:
-        log("--no-push: skipping push")
-        return
-    git(data_dir, "push", REMOTE, f"HEAD:{BRANCH}")
-    log(f"pushed to {REMOTE}/{BRANCH}")
+    if failure is not None:
+        raise failure
 
 
 def main() -> int:
