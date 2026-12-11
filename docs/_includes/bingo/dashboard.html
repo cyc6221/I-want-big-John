@@ -40,7 +40,14 @@ rebuild when data changes. Usage: {% include bingo/dashboard.html %}
   <section class="card" aria-labelledby="bingo-dist-title">
     <div class="bingo-head">
       <h2 id="bingo-dist-title">大小與單雙</h2>
+      <div class="lotto-stats-controls" id="bingo-dist-ctl">
+        <button class="lotto-stats-pill is-active" data-window="total" type="button">全部</button>
+        <button class="lotto-stats-pill" data-window="last_100" type="button">最近 100 期</button>
+        <button class="lotto-stats-pill" data-window="last_50" type="button">最近 50 期</button>
+        <button class="lotto-stats-pill" data-window="last_10" type="button">最近 10 期</button>
+      </div>
     </div>
+    <p class="bingo-meta" id="bingo-dist-size"></p>
     <div class="bingo-dist" id="bingo-dist"><p class="bingo-meta">載入中…</p></div>
     <p class="bingo-note">大：20 個號碼中至少 13 個落在 41–80；小：至少 13 個落在 1–40；單／雙：至少 13 個為奇數／偶數；都沒達到 13 個則為「和」。</p>
   </section>
@@ -196,8 +203,29 @@ rebuild when data changes. Usage: {% include bingo/dashboard.html %}
     return `<div><h3>${esc(title)}</h3><div class="bingo-bar" role="img" aria-label="${esc(title)}分布">${segs}</div><div class="bingo-bar-legend">${legend}</div></div>`;
   }
 
+  let distWindow = "total";
+
+  // "total" comes from stats.json; the shorter windows are counted from the newest draws in history.json.
+  function distCounts(key) {
+    if (key === "total") return { size: stats.total_draws, bigSmall: stats.big_small, oddEven: stats.odd_even };
+    const draws = history.slice(0, Number(key.split("_")[1]));
+    const bigSmall = {};
+    const oddEven = {};
+    draws.forEach((d) => {
+      bigSmall[d.big_small] = (bigSmall[d.big_small] || 0) + 1;
+      oddEven[d.odd_even] = (oddEven[d.odd_even] || 0) + 1;
+    });
+    return { size: draws.length, bigSmall, oddEven };
+  }
+
   function renderDist() {
-    $("dist").innerHTML = bar("大小", stats.big_small, "大", "小") + bar("單雙", stats.odd_even, "單", "雙");
+    if (!stats) return;
+    document.querySelectorAll("#bingo-dist-ctl .lotto-stats-pill").forEach((b) => {
+      b.disabled = b.dataset.window !== "total" && history.length === 0;
+    });
+    const c = distCounts(distWindow);
+    $("dist-size").textContent = `${WINDOW_LABEL[distWindow]}，共 ${fmtInt(c.size)} 期`;
+    $("dist").innerHTML = bar("大小", c.bigSmall, "大", "小") + bar("單雙", c.oddEven, "單", "雙");
   }
 
   /* ---------- Recent draws ---------- */
@@ -230,6 +258,7 @@ rebuild when data changes. Usage: {% include bingo/dashboard.html %}
   bindPills("order-ctl", "order", (v) => { ballOrder = v; renderLatest(); });
   bindPills("metric-ctl", "metric", (v) => { metric = v; renderHeat(); });
   bindPills("window-ctl", "window", (v) => { windowKey = v; renderHeat(); });
+  bindPills("dist-ctl", "window", (v) => { distWindow = v; renderDist(); });
   $("more").addEventListener("click", () => renderRecent(true));
 
   Promise.allSettled([load("latest.json"), load("stats.json"), load("history.json")]).then(([l, s, h]) => {
@@ -243,7 +272,7 @@ rebuild when data changes. Usage: {% include bingo/dashboard.html %}
       showError("heat-wrap", s.reason);
       showError("dist", s.reason);
     }
-    if (h.status === "fulfilled") { history = h.value.draws; renderRecent(false); } else { console.error(h.reason); $("recent").innerHTML = '<tr><td colspan="6">資料載入失敗，請稍後再試。</td></tr>'; }
+    if (h.status === "fulfilled") { history = h.value.draws; renderRecent(false); renderDist(); } else { console.error(h.reason); $("recent").innerHTML = '<tr><td colspan="6">資料載入失敗，請稍後再試。</td></tr>'; }
 
     if (stats) {
       $("meta").textContent = `資料截至第 ${stats.as_of_draw_no} 期，統計共 ${fmtInt(stats.total_draws)} 期（更新於 ${timeLong(stats.generated_at)}）。資料由作者定期同步，可能落後一天左右。`;
