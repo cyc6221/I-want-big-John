@@ -3,50 +3,50 @@
     {
       "key": "638",
       "name": "威力彩",
-      "issue": "115000096",
-      "date": "2026/11/30",
+      "issue": "115000099",
+      "date": "2026/12/10",
       "numbers": [
-        "03",
-        "23",
-        "26",
-        "28",
-        "36",
-        "37"
+        "07",
+        "15",
+        "18",
+        "19",
+        "20",
+        "25"
       ],
       "special_label": "第二區",
-      "special_number": "01",
+      "special_number": "03",
       "details_path": "/638/",
       "recommender_path": "/638/pick/"
     },
     {
       "key": "649",
       "name": "大樂透",
-      "issue": "115000109",
-      "date": "2026/11/27",
+      "issue": "115000112",
+      "date": "2026/12/08",
       "numbers": [
-        "11",
-        "20",
-        "27",
-        "32",
-        "37",
-        "47"
+        "07",
+        "12",
+        "13",
+        "40",
+        "44",
+        "45"
       ],
       "special_label": "特別號",
-      "special_number": "30",
+      "special_number": "33",
       "details_path": "/649/",
       "recommender_path": "/649/pick/"
     },
     {
       "key": "539",
       "name": "今彩539",
-      "issue": "115000289",
-      "date": "2026/11/30",
+      "issue": "115000298",
+      "date": "2026/12/10",
       "numbers": [
-        "15",
-        "29",
-        "31",
+        "02",
+        "14",
+        "30",
         "32",
-        "36"
+        "39"
       ],
       "special_label": null,
       "special_number": null,
