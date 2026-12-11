@@ -43,6 +43,7 @@
   url: /bingo/
   children:
     - { title: 總覽, url: /bingo/ }
+    - { title: 近期開獎, url: /bingo/recent/ }
     - { title: 號碼統計, url: /bingo/numbers/ }
     - { title: 大小與單雙, url: /bingo/distribution/ }
 - title: 加碼

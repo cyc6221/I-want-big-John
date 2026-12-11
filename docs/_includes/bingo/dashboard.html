@@ -2,7 +2,7 @@
 BINGO BINGO dashboard. Reads the JSON files that scripts/bingo/sync_local.py pushes to the
 `bingo-data` branch, straight from raw.githubusercontent.com (CORS-enabled), so the page needs no
 rebuild when data changes. Usage: {% include bingo/dashboard.html section="overview" %}
-section: overview (latest draw + recent draws) | numbers (1-80 heatmap) | distribution (big/small, odd/even)
+section: overview (latest draw) | recent (recent draws table) | numbers (1-80 heatmap) | distribution (big/small, odd/even)
 {%- endcomment -%}
 {%- assign section = include.section | default: "overview" -%}
 <div class="bingo" id="bingo-root">
@@ -60,7 +60,7 @@ section: overview (latest draw + recent draws) | numbers (1-80 heatmap) | distri
   </section>
   {%- endif -%}
 
-  {%- if section == "overview" -%}
+  {%- if section == "recent" -%}
   <section class="card" aria-labelledby="bingo-recent-title">
     <div class="bingo-head">
       <h2 id="bingo-recent-title">近期開獎</h2>
