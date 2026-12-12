@@ -21,32 +21,32 @@
     {
       "key": "649",
       "name": "大樂透",
-      "issue": "115000112",
-      "date": "2026/12/08",
+      "issue": "115000113",
+      "date": "2026/12/11",
       "numbers": [
-        "07",
-        "12",
-        "13",
-        "40",
-        "44",
-        "45"
+        "08",
+        "21",
+        "25",
+        "39",
+        "48",
+        "49"
       ],
       "special_label": "特別號",
-      "special_number": "33",
+      "special_number": "38",
       "details_path": "/649/",
       "recommender_path": "/649/pick/"
     },
     {
       "key": "539",
       "name": "今彩539",
-      "issue": "115000298",
-      "date": "2026/12/10",
+      "issue": "115000300",
+      "date": "2026/12/12",
       "numbers": [
-        "02",
-        "14",
+        "12",
+        "16",
         "30",
         "32",
-        "39"
+        "33"
       ],
       "special_label": null,
       "special_number": null,
