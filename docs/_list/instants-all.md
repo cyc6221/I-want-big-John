@@ -3,16 +3,16 @@ title: 刮刮樂全紀錄
 permalink: /list/instant-all/
 category: list-instant
 date: 2026-02-25
-description: 總計花費 30300 元，中獎 21400 元。
+description: 總計花費 30500 元，中獎 21400 元。
 ---
 
 <!-- 此檔由 scripts/run_tasks/build_instant_all.py 從 raw-data/all-instants.csv 自動產生，請勿手改；如需修改請改 raw-data/all-instants.csv 後執行 python scripts/run.py -->
 
 <div class="lotto-stats-grid summary-cards">
-  <div class="lotto-stats-card"><span class="lotto-stats-label">購買筆數</span><strong>129 筆</strong></div>
-  <div class="lotto-stats-card"><span class="lotto-stats-label">總花費</span><strong>30,300 元</strong></div>
+  <div class="lotto-stats-card"><span class="lotto-stats-label">購買筆數</span><strong>130 筆</strong></div>
+  <div class="lotto-stats-card"><span class="lotto-stats-label">總花費</span><strong>30,500 元</strong></div>
   <div class="lotto-stats-card"><span class="lotto-stats-label">總中獎</span><strong>21,400 元</strong></div>
-  <div class="lotto-stats-card"><span class="lotto-stats-label">淨額</span><strong>-8,900 元</strong></div>
+  <div class="lotto-stats-card"><span class="lotto-stats-label">淨額</span><strong>-9,100 元</strong></div>
 </div>
 
 ---
@@ -148,3 +148,4 @@ description: 總計花費 30300 元，中獎 21400 元。
 | 127 | 2026/12/05 | <a class="btn btn--gold" href="{{ '/all-instants-archive/5153/' | relative_url }}">財運高升</a> | 200 | 0 |
 | 128 | 2026/12/16 | <a class="btn btn--gold" href="{{ '/all-instants/5171/' | relative_url }}">獎金射手</a> | 200 | 0 |
 | 129 | 2026/12/16 | <a class="btn btn--gold" href="{{ '/all-instants/5173/' | relative_url }}">金鑽派對</a> | 200 | 0 |
+| 130 | 2026/12/26 | <a class="btn btn--gold" href="{{ '/all-instants/5174/' | relative_url }}">財氣旺旺旺</a> | 200 | 0 |
