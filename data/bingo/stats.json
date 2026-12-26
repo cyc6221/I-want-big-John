@@ -1,581 +1,581 @@
 {
-  "as_of_draw_no": "115072674",
+  "as_of_draw_no": "115072877",
   "big_small": {
-    "和": 13406,
-    "大": 1616,
-    "小": 1624
+    "和": 13564,
+    "大": 1640,
+    "小": 1645
   },
   "disclaimer": "僅描述歷史開獎結果，不代表對下一期的預測。",
-  "generated_at": "2026-12-26T14:14:05+08:00",
+  "generated_at": "2026-12-26T14:14:07+08:00",
   "numbers": {
     "1": {
       "draws_since_last": 0,
-      "last_10": 7,
-      "last_100": 36,
-      "last_50": 19,
-      "total": 4175
+      "last_10": 4,
+      "last_100": 26,
+      "last_50": 13,
+      "total": 4230
     },
     "10": {
-      "draws_since_last": 2,
-      "last_10": 5,
-      "last_100": 32,
-      "last_50": 19,
-      "total": 4164
+      "draws_since_last": 6,
+      "last_10": 1,
+      "last_100": 25,
+      "last_50": 13,
+      "total": 4220
     },
     "11": {
-      "draws_since_last": 0,
-      "last_10": 4,
-      "last_100": 27,
-      "last_50": 13,
-      "total": 4197
+      "draws_since_last": 3,
+      "last_10": 2,
+      "last_100": 23,
+      "last_50": 11,
+      "total": 4243
     },
     "12": {
-      "draws_since_last": 5,
+      "draws_since_last": 7,
       "last_10": 2,
-      "last_100": 34,
-      "last_50": 17,
-      "total": 4147
+      "last_100": 25,
+      "last_50": 10,
+      "total": 4193
     },
     "13": {
-      "draws_since_last": 19,
-      "last_10": 0,
-      "last_100": 21,
-      "last_50": 9,
-      "total": 4186
+      "draws_since_last": 7,
+      "last_10": 2,
+      "last_100": 29,
+      "last_50": 16,
+      "total": 4236
     },
     "14": {
       "draws_since_last": 0,
       "last_10": 3,
-      "last_100": 22,
-      "last_50": 14,
-      "total": 4157
+      "last_100": 31,
+      "last_50": 16,
+      "total": 4208
     },
     "15": {
-      "draws_since_last": 5,
-      "last_10": 4,
-      "last_100": 24,
-      "last_50": 15,
-      "total": 4180
+      "draws_since_last": 0,
+      "last_10": 5,
+      "last_100": 30,
+      "last_50": 18,
+      "total": 4235
     },
     "16": {
+      "draws_since_last": 6,
+      "last_10": 1,
+      "last_100": 16,
+      "last_50": 7,
+      "total": 4301
+    },
+    "17": {
+      "draws_since_last": 0,
+      "last_10": 1,
+      "last_100": 25,
+      "last_50": 11,
+      "total": 4223
+    },
+    "18": {
+      "draws_since_last": 3,
+      "last_10": 3,
+      "last_100": 32,
+      "last_50": 15,
+      "total": 4196
+    },
+    "19": {
+      "draws_since_last": 4,
+      "last_10": 1,
+      "last_100": 25,
+      "last_50": 10,
+      "total": 4141
+    },
+    "2": {
+      "draws_since_last": 5,
+      "last_10": 2,
+      "last_100": 23,
+      "last_50": 12,
+      "total": 4200
+    },
+    "20": {
+      "draws_since_last": 4,
+      "last_10": 2,
+      "last_100": 24,
+      "last_50": 13,
+      "total": 4158
+    },
+    "21": {
+      "draws_since_last": 0,
+      "last_10": 4,
+      "last_100": 20,
+      "last_50": 12,
+      "total": 4208
+    },
+    "22": {
+      "draws_since_last": 1,
+      "last_10": 3,
+      "last_100": 29,
+      "last_50": 13,
+      "total": 4281
+    },
+    "23": {
+      "draws_since_last": 0,
+      "last_10": 5,
+      "last_100": 27,
+      "last_50": 15,
+      "total": 4235
+    },
+    "24": {
+      "draws_since_last": 1,
+      "last_10": 4,
+      "last_100": 28,
+      "last_50": 14,
+      "total": 4196
+    },
+    "25": {
+      "draws_since_last": 14,
+      "last_10": 0,
+      "last_100": 26,
+      "last_50": 11,
+      "total": 4175
+    },
+    "26": {
+      "draws_since_last": 1,
+      "last_10": 4,
+      "last_100": 22,
+      "last_50": 9,
+      "total": 4319
+    },
+    "27": {
+      "draws_since_last": 0,
+      "last_10": 4,
+      "last_100": 25,
+      "last_50": 15,
+      "total": 4207
+    },
+    "28": {
+      "draws_since_last": 2,
+      "last_10": 1,
+      "last_100": 33,
+      "last_50": 14,
+      "total": 4183
+    },
+    "29": {
+      "draws_since_last": 16,
+      "last_10": 0,
+      "last_100": 20,
+      "last_50": 11,
+      "total": 4168
+    },
+    "3": {
+      "draws_since_last": 1,
+      "last_10": 2,
+      "last_100": 25,
+      "last_50": 10,
+      "total": 4263
+    },
+    "30": {
+      "draws_since_last": 2,
+      "last_10": 5,
+      "last_100": 27,
+      "last_50": 16,
+      "total": 4218
+    },
+    "31": {
+      "draws_since_last": 0,
+      "last_10": 2,
+      "last_100": 25,
+      "last_50": 10,
+      "total": 4125
+    },
+    "32": {
+      "draws_since_last": 5,
+      "last_10": 1,
+      "last_100": 29,
+      "last_50": 14,
+      "total": 4352
+    },
+    "33": {
+      "draws_since_last": 0,
+      "last_10": 2,
+      "last_100": 17,
+      "last_50": 6,
+      "total": 4205
+    },
+    "34": {
+      "draws_since_last": 5,
+      "last_10": 3,
+      "last_100": 22,
+      "last_50": 12,
+      "total": 4185
+    },
+    "35": {
+      "draws_since_last": 3,
+      "last_10": 1,
+      "last_100": 27,
+      "last_50": 13,
+      "total": 4183
+    },
+    "36": {
+      "draws_since_last": 8,
+      "last_10": 1,
+      "last_100": 19,
+      "last_50": 8,
+      "total": 4115
+    },
+    "37": {
+      "draws_since_last": 3,
+      "last_10": 3,
+      "last_100": 24,
+      "last_50": 15,
+      "total": 4222
+    },
+    "38": {
+      "draws_since_last": 1,
+      "last_10": 3,
+      "last_100": 22,
+      "last_50": 7,
+      "total": 4238
+    },
+    "39": {
+      "draws_since_last": 10,
+      "last_10": 0,
+      "last_100": 23,
+      "last_50": 13,
+      "total": 4237
+    },
+    "4": {
+      "draws_since_last": 7,
+      "last_10": 1,
+      "last_100": 18,
+      "last_50": 13,
+      "total": 4159
+    },
+    "40": {
+      "draws_since_last": 6,
+      "last_10": 3,
+      "last_100": 26,
+      "last_50": 15,
+      "total": 4140
+    },
+    "41": {
+      "draws_since_last": 0,
+      "last_10": 1,
+      "last_100": 25,
+      "last_50": 10,
+      "total": 4227
+    },
+    "42": {
+      "draws_since_last": 3,
+      "last_10": 1,
+      "last_100": 29,
+      "last_50": 10,
+      "total": 4269
+    },
+    "43": {
       "draws_since_last": 3,
       "last_10": 2,
+      "last_100": 22,
+      "last_50": 11,
+      "total": 4161
+    },
+    "44": {
+      "draws_since_last": 1,
+      "last_10": 4,
+      "last_100": 29,
+      "last_50": 17,
+      "total": 4159
+    },
+    "45": {
+      "draws_since_last": 2,
+      "last_10": 4,
+      "last_100": 23,
+      "last_50": 14,
+      "total": 4253
+    },
+    "46": {
+      "draws_since_last": 0,
+      "last_10": 3,
+      "last_100": 22,
+      "last_50": 10,
+      "total": 4104
+    },
+    "47": {
+      "draws_since_last": 9,
+      "last_10": 1,
+      "last_100": 40,
+      "last_50": 12,
+      "total": 4236
+    },
+    "48": {
+      "draws_since_last": 7,
+      "last_10": 2,
+      "last_100": 24,
+      "last_50": 12,
+      "total": 4263
+    },
+    "49": {
+      "draws_since_last": 4,
+      "last_10": 3,
+      "last_100": 24,
+      "last_50": 13,
+      "total": 4254
+    },
+    "5": {
+      "draws_since_last": 1,
+      "last_10": 5,
+      "last_100": 26,
+      "last_50": 14,
+      "total": 4136
+    },
+    "50": {
+      "draws_since_last": 0,
+      "last_10": 3,
+      "last_100": 25,
+      "last_50": 11,
+      "total": 4157
+    },
+    "51": {
+      "draws_since_last": 9,
+      "last_10": 1,
+      "last_100": 27,
+      "last_50": 11,
+      "total": 4243
+    },
+    "52": {
+      "draws_since_last": 4,
+      "last_10": 2,
+      "last_100": 26,
+      "last_50": 10,
+      "total": 4316
+    },
+    "53": {
+      "draws_since_last": 2,
+      "last_10": 4,
+      "last_100": 18,
+      "last_50": 12,
+      "total": 4100
+    },
+    "54": {
+      "draws_since_last": 0,
+      "last_10": 4,
+      "last_100": 31,
+      "last_50": 17,
+      "total": 4275
+    },
+    "55": {
+      "draws_since_last": 8,
+      "last_10": 1,
+      "last_100": 25,
+      "last_50": 13,
+      "total": 4212
+    },
+    "56": {
+      "draws_since_last": 5,
+      "last_10": 1,
+      "last_100": 28,
+      "last_50": 13,
+      "total": 4320
+    },
+    "57": {
+      "draws_since_last": 0,
+      "last_10": 6,
+      "last_100": 35,
+      "last_50": 14,
+      "total": 4100
+    },
+    "58": {
+      "draws_since_last": 0,
+      "last_10": 4,
+      "last_100": 34,
+      "last_50": 20,
+      "total": 4335
+    },
+    "59": {
+      "draws_since_last": 5,
+      "last_10": 1,
+      "last_100": 22,
+      "last_50": 10,
+      "total": 4176
+    },
+    "6": {
+      "draws_since_last": 1,
+      "last_10": 5,
+      "last_100": 27,
+      "last_50": 13,
+      "total": 4167
+    },
+    "60": {
+      "draws_since_last": 5,
+      "last_10": 1,
+      "last_100": 20,
+      "last_50": 9,
+      "total": 4343
+    },
+    "61": {
+      "draws_since_last": 4,
+      "last_10": 1,
+      "last_100": 17,
+      "last_50": 7,
+      "total": 4287
+    },
+    "62": {
+      "draws_since_last": 11,
+      "last_10": 0,
+      "last_100": 22,
+      "last_50": 10,
+      "total": 4255
+    },
+    "63": {
+      "draws_since_last": 4,
+      "last_10": 1,
+      "last_100": 19,
+      "last_50": 8,
+      "total": 4255
+    },
+    "64": {
+      "draws_since_last": 2,
+      "last_10": 1,
+      "last_100": 20,
+      "last_50": 9,
+      "total": 4150
+    },
+    "65": {
+      "draws_since_last": 1,
+      "last_10": 3,
       "last_100": 23,
       "last_50": 10,
       "total": 4256
     },
-    "17": {
-      "draws_since_last": 1,
-      "last_10": 2,
-      "last_100": 29,
-      "last_50": 16,
-      "total": 4172
-    },
-    "18": {
-      "draws_since_last": 0,
-      "last_10": 3,
-      "last_100": 20,
-      "last_50": 11,
-      "total": 4137
-    },
-    "19": {
-      "draws_since_last": 3,
-      "last_10": 4,
-      "last_100": 25,
-      "last_50": 15,
-      "total": 4093
-    },
-    "2": {
-      "draws_since_last": 0,
-      "last_10": 4,
-      "last_100": 27,
-      "last_50": 13,
-      "total": 4151
-    },
-    "20": {
-      "draws_since_last": 3,
-      "last_10": 4,
-      "last_100": 21,
-      "last_50": 11,
-      "total": 4109
-    },
-    "21": {
+    "66": {
       "draws_since_last": 2,
-      "last_10": 4,
-      "last_100": 30,
-      "last_50": 14,
-      "total": 4157
-    },
-    "22": {
-      "draws_since_last": 5,
-      "last_10": 1,
-      "last_100": 17,
-      "last_50": 8,
-      "total": 4219
-    },
-    "23": {
-      "draws_since_last": 8,
-      "last_10": 1,
+      "last_10": 3,
       "last_100": 24,
-      "last_50": 9,
-      "total": 4187
-    },
-    "24": {
-      "draws_since_last": 5,
-      "last_10": 4,
-      "last_100": 29,
-      "last_50": 12,
-      "total": 4148
-    },
-    "25": {
-      "draws_since_last": 3,
-      "last_10": 1,
-      "last_100": 28,
-      "last_50": 11,
-      "total": 4127
-    },
-    "26": {
-      "draws_since_last": 0,
-      "last_10": 2,
-      "last_100": 24,
-      "last_50": 9,
-      "total": 4275
-    },
-    "27": {
-      "draws_since_last": 14,
-      "last_10": 0,
-      "last_100": 20,
-      "last_50": 8,
-      "total": 4161
-    },
-    "28": {
-      "draws_since_last": 3,
-      "last_10": 1,
-      "last_100": 13,
-      "last_50": 9,
-      "total": 4128
-    },
-    "29": {
-      "draws_since_last": 1,
-      "last_10": 2,
-      "last_100": 25,
-      "last_50": 12,
-      "total": 4121
-    },
-    "3": {
-      "draws_since_last": 5,
-      "last_10": 2,
-      "last_100": 28,
-      "last_50": 15,
-      "total": 4213
-    },
-    "30": {
-      "draws_since_last": 3,
-      "last_10": 3,
-      "last_100": 28,
-      "last_50": 12,
-      "total": 4169
-    },
-    "31": {
-      "draws_since_last": 4,
-      "last_10": 1,
-      "last_100": 21,
-      "last_50": 9,
-      "total": 4078
-    },
-    "32": {
-      "draws_since_last": 5,
-      "last_10": 4,
-      "last_100": 26,
-      "last_50": 14,
-      "total": 4288
-    },
-    "33": {
-      "draws_since_last": 1,
-      "last_10": 4,
-      "last_100": 30,
-      "last_50": 18,
-      "total": 4157
-    },
-    "34": {
-      "draws_since_last": 9,
-      "last_10": 1,
-      "last_100": 26,
-      "last_50": 16,
-      "total": 4133
-    },
-    "35": {
-      "draws_since_last": 1,
-      "last_10": 4,
-      "last_100": 29,
-      "last_50": 15,
-      "total": 4124
-    },
-    "36": {
-      "draws_since_last": 1,
-      "last_10": 3,
-      "last_100": 25,
-      "last_50": 10,
-      "total": 4074
-    },
-    "37": {
-      "draws_since_last": 2,
-      "last_10": 1,
-      "last_100": 22,
-      "last_50": 8,
-      "total": 4178
-    },
-    "38": {
-      "draws_since_last": 3,
-      "last_10": 3,
-      "last_100": 25,
-      "last_50": 12,
-      "total": 4194
-    },
-    "39": {
-      "draws_since_last": 4,
-      "last_10": 2,
-      "last_100": 21,
-      "last_50": 9,
+      "last_50": 17,
       "total": 4180
     },
-    "4": {
-      "draws_since_last": 0,
-      "last_10": 3,
-      "last_100": 28,
-      "last_50": 14,
-      "total": 4122
-    },
-    "40": {
-      "draws_since_last": 0,
-      "last_10": 4,
-      "last_100": 30,
-      "last_50": 18,
-      "total": 4086
-    },
-    "41": {
-      "draws_since_last": 0,
-      "last_10": 4,
-      "last_100": 28,
-      "last_50": 17,
-      "total": 4174
-    },
-    "42": {
-      "draws_since_last": 13,
-      "last_10": 0,
-      "last_100": 20,
-      "last_50": 8,
-      "total": 4210
-    },
-    "43": {
-      "draws_since_last": 1,
-      "last_10": 3,
-      "last_100": 22,
-      "last_50": 12,
-      "total": 4113
-    },
-    "44": {
-      "draws_since_last": 0,
-      "last_10": 2,
-      "last_100": 28,
-      "last_50": 16,
-      "total": 4100
-    },
-    "45": {
-      "draws_since_last": 0,
-      "last_10": 2,
-      "last_100": 20,
-      "last_50": 10,
-      "total": 4196
-    },
-    "46": {
-      "draws_since_last": 10,
-      "last_10": 0,
-      "last_100": 33,
-      "last_50": 11,
-      "total": 4056
-    },
-    "47": {
-      "draws_since_last": 0,
-      "last_10": 4,
-      "last_100": 32,
-      "last_50": 15,
-      "total": 4175
-    },
-    "48": {
-      "draws_since_last": 2,
-      "last_10": 4,
-      "last_100": 19,
-      "last_50": 8,
-      "total": 4218
-    },
-    "49": {
-      "draws_since_last": 0,
-      "last_10": 3,
-      "last_100": 32,
-      "last_50": 15,
-      "total": 4208
-    },
-    "5": {
-      "draws_since_last": 2,
-      "last_10": 3,
-      "last_100": 22,
-      "last_50": 11,
-      "total": 4086
-    },
-    "50": {
-      "draws_since_last": 7,
-      "last_10": 1,
-      "last_100": 31,
-      "last_50": 14,
-      "total": 4106
-    },
-    "51": {
-      "draws_since_last": 1,
-      "last_10": 4,
-      "last_100": 24,
-      "last_50": 12,
-      "total": 4189
-    },
-    "52": {
-      "draws_since_last": 9,
-      "last_10": 1,
-      "last_100": 20,
-      "last_50": 11,
-      "total": 4261
-    },
-    "53": {
-      "draws_since_last": 2,
-      "last_10": 2,
-      "last_100": 19,
-      "last_50": 9,
-      "total": 4054
-    },
-    "54": {
-      "draws_since_last": 0,
-      "last_10": 3,
-      "last_100": 25,
-      "last_50": 13,
-      "total": 4222
-    },
-    "55": {
-      "draws_since_last": 1,
+    "67": {
+      "draws_since_last": 3,
       "last_10": 3,
       "last_100": 18,
-      "last_50": 7,
-      "total": 4159
-    },
-    "56": {
-      "draws_since_last": 0,
-      "last_10": 3,
-      "last_100": 29,
-      "last_50": 17,
-      "total": 4267
-    },
-    "57": {
-      "draws_since_last": 0,
-      "last_10": 1,
-      "last_100": 19,
-      "last_50": 11,
-      "total": 4044
-    },
-    "58": {
-      "draws_since_last": 0,
-      "last_10": 3,
-      "last_100": 30,
-      "last_50": 15,
-      "total": 4272
-    },
-    "59": {
-      "draws_since_last": 1,
-      "last_10": 2,
-      "last_100": 15,
-      "last_50": 9,
-      "total": 4128
-    },
-    "6": {
-      "draws_since_last": 1,
-      "last_10": 1,
-      "last_100": 27,
       "last_50": 13,
-      "total": 4106
+      "total": 4238
     },
-    "60": {
-      "draws_since_last": 3,
+    "68": {
+      "draws_since_last": 0,
       "last_10": 2,
-      "last_100": 26,
-      "last_50": 14,
-      "total": 4301
+      "last_100": 31,
+      "last_50": 18,
+      "total": 4186
     },
-    "61": {
+    "69": {
       "draws_since_last": 8,
       "last_10": 1,
       "last_100": 24,
-      "last_50": 8,
-      "total": 4240
-    },
-    "62": {
-      "draws_since_last": 6,
-      "last_10": 2,
-      "last_100": 29,
-      "last_50": 13,
-      "total": 4212
-    },
-    "63": {
-      "draws_since_last": 1,
-      "last_10": 5,
-      "last_100": 28,
-      "last_50": 15,
-      "total": 4208
-    },
-    "64": {
-      "draws_since_last": 0,
-      "last_10": 3,
-      "last_100": 22,
-      "last_50": 12,
-      "total": 4092
-    },
-    "65": {
-      "draws_since_last": 5,
-      "last_10": 1,
-      "last_100": 25,
-      "last_50": 12,
-      "total": 4209
-    },
-    "66": {
-      "draws_since_last": 0,
-      "last_10": 1,
-      "last_100": 23,
-      "last_50": 10,
-      "total": 4135
-    },
-    "67": {
-      "draws_since_last": 1,
-      "last_10": 3,
-      "last_100": 21,
-      "last_50": 11,
-      "total": 4197
-    },
-    "68": {
-      "draws_since_last": 1,
-      "last_10": 4,
-      "last_100": 24,
-      "last_50": 15,
-      "total": 4130
-    },
-    "69": {
-      "draws_since_last": 4,
-      "last_10": 1,
-      "last_100": 29,
-      "last_50": 17,
-      "total": 4112
+      "last_50": 14,
+      "total": 4167
     },
     "7": {
-      "draws_since_last": 7,
-      "last_10": 2,
-      "last_100": 24,
-      "last_50": 15,
-      "total": 4076
+      "draws_since_last": 8,
+      "last_10": 1,
+      "last_100": 19,
+      "last_50": 9,
+      "total": 4122
     },
     "70": {
-      "draws_since_last": 16,
-      "last_10": 0,
-      "last_100": 22,
-      "last_50": 12,
-      "total": 4155
+      "draws_since_last": 4,
+      "last_10": 4,
+      "last_100": 29,
+      "last_50": 15,
+      "total": 4205
     },
     "71": {
-      "draws_since_last": 3,
-      "last_10": 1,
-      "last_100": 23,
-      "last_50": 10,
-      "total": 4208
+      "draws_since_last": 0,
+      "last_10": 3,
+      "last_100": 20,
+      "last_50": 8,
+      "total": 4256
     },
     "72": {
-      "draws_since_last": 5,
-      "last_10": 2,
-      "last_100": 17,
-      "last_50": 9,
-      "total": 4312
+      "draws_since_last": 0,
+      "last_10": 4,
+      "last_100": 34,
+      "last_50": 18,
+      "total": 4373
     },
     "73": {
-      "draws_since_last": 1,
+      "draws_since_last": 3,
       "last_10": 3,
-      "last_100": 23,
-      "last_50": 10,
-      "total": 4186
+      "last_100": 24,
+      "last_50": 12,
+      "total": 4233
     },
     "74": {
-      "draws_since_last": 4,
+      "draws_since_last": 8,
       "last_10": 1,
-      "last_100": 26,
+      "last_100": 21,
       "last_50": 10,
-      "total": 4215
+      "total": 4262
     },
     "75": {
       "draws_since_last": 1,
-      "last_10": 3,
-      "last_100": 21,
-      "last_50": 14,
-      "total": 4145
+      "last_10": 2,
+      "last_100": 35,
+      "last_50": 18,
+      "total": 4206
     },
     "76": {
-      "draws_since_last": 2,
+      "draws_since_last": 6,
       "last_10": 2,
-      "last_100": 25,
-      "last_50": 12,
-      "total": 4115
+      "last_100": 20,
+      "last_50": 13,
+      "total": 4166
     },
     "77": {
-      "draws_since_last": 0,
-      "last_10": 3,
-      "last_100": 22,
-      "last_50": 14,
-      "total": 4051
+      "draws_since_last": 5,
+      "last_10": 4,
+      "last_100": 25,
+      "last_50": 16,
+      "total": 4096
     },
     "78": {
-      "draws_since_last": 2,
-      "last_10": 4,
-      "last_100": 28,
+      "draws_since_last": 1,
+      "last_10": 6,
+      "last_100": 25,
       "last_50": 14,
-      "total": 4072
+      "total": 4129
     },
     "79": {
       "draws_since_last": 4,
-      "last_10": 2,
+      "last_10": 4,
       "last_100": 30,
-      "last_50": 14,
-      "total": 4075
+      "last_50": 15,
+      "total": 4129
     },
     "8": {
       "draws_since_last": 2,
       "last_10": 4,
-      "last_100": 24,
-      "last_50": 12,
-      "total": 4163
+      "last_100": 28,
+      "last_50": 15,
+      "total": 4214
     },
     "80": {
-      "draws_since_last": 3,
-      "last_10": 2,
-      "last_100": 30,
-      "last_50": 13,
-      "total": 4159
+      "draws_since_last": 0,
+      "last_10": 3,
+      "last_100": 18,
+      "last_50": 12,
+      "total": 4199
     },
     "9": {
-      "draws_since_last": 3,
+      "draws_since_last": 0,
       "last_10": 4,
-      "last_100": 31,
-      "last_50": 16,
-      "total": 4165
+      "last_100": 24,
+      "last_50": 12,
+      "total": 4212
     }
   },
   "odd_even": {
-    "和": 13282,
-    "單": 1655,
-    "雙": 1709
+    "和": 13452,
+    "單": 1667,
+    "雙": 1730
   },
-  "repeat_with_previous": 5,
-  "total_draws": 16646,
+  "repeat_with_previous": 9,
+  "total_draws": 16849,
   "window_sizes": [
     10,
     50,
